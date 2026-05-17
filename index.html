@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+<title>Nicolas's Sailing</title>
+
+<!-- PWA - Installable app on iPad / iPhone home screen -->
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Sailing" />
+<meta name="theme-color" content="#1e3a5f" />
+<meta name="format-detection" content="telephone=no" />
+
+<!-- App icons (inline SVG, base64-encoded) -->
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM0YTkwYjgiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwZjI5NDQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQwIiByeT0iNDAiIGZpbGw9InVybCgjZykiLz48cG9seWdvbiBwb2ludHM9IjkwLDM1IDkwLDExNSAxNDAsMTE1IiBmaWxsPSIjZmJmYWYyIi8+PHJlY3QgeD0iODYiIHk9IjMwIiB3aWR0aD0iMyIgaGVpZ2h0PSI5MCIgZmlsbD0iI2Q0YTg1NyIvPjxwYXRoIGQ9Ik0zMCAxNDAgUSA2MCAxMzAgOTAgMTQwIFQgMTUwIDE0MCIgc3Ryb2tlPSIjZjVkNTQ3IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNMjAgMTU1IFEgNTAgMTQ1IDgwIDE1NSBUIDE0MCAxNTUiIHN0cm9rZT0iI2ZiZmFmMiIgc3Ryb2tlLXdpZHRoPSIyLjUiIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjAuNiIvPjwvc3ZnPg==" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM0YTkwYjgiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwZjI5NDQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQwIiByeT0iNDAiIGZpbGw9InVybCgjZykiLz48cG9seWdvbiBwb2ludHM9IjkwLDM1IDkwLDExNSAxNDAsMTE1IiBmaWxsPSIjZmJmYWYyIi8+PHJlY3QgeD0iODYiIHk9IjMwIiB3aWR0aD0iMyIgaGVpZ2h0PSI5MCIgZmlsbD0iI2Q0YTg1NyIvPjxwYXRoIGQ9Ik0zMCAxNDAgUSA2MCAxMzAgOTAgMTQwIFQgMTUwIDE0MCIgc3Ryb2tlPSIjZjVkNTQ3IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiLz48L3N2Zz4=" />
+<link rel="manifest" href="manifest.json" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #f8f4ea;
+    --cream-deep: #ede4ce;
+    --navy: #1e3a5f;
+    --navy-deep: #0f2944;
+    --harbor: #4a90b8;
+    --harbor-light: #b0d4e6;
+    --signal-red: #c73e3a;
+    --signal-red-deep: #9c2a26;
+    --brass: #d4a857;
+    --brass-deep: #a37e3a;
+    --signal-yellow: #f5d547;
+    --sail-white: #fbfaf2;
+    --rope-tan: #c9a87a;
+    --ink: #15263b;
+    --ink-soft: #4a6580;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Plus Jakarta Sans', -apple-system, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 17px;
+    background-image: 
+      radial-gradient(circle at 20% 10%, rgba(74,144,184,0.10), transparent 40%),
+      radial-gradient(circle at 80% 60%, rgba(212,168,87,0.08), transparent 40%);
+    min-height: 100vh;
+  }
+  h1,h2,h3,h4{font-family:'Fraunces', Georgia, serif; color: var(--ink); line-height:1.15;}
+  h1{font-size:clamp(2.2rem, 5vw, 3.6rem); font-weight:800; letter-spacing:-0.02em;}
+  h2{font-size:clamp(1.6rem, 3.5vw, 2.4rem); font-weight:700; letter-spacing:-0.015em;}
+  h3{font-size:clamp(1.2rem, 2.5vw, 1.5rem); font-weight:700;}
+  h4{font-size:1.05rem; font-weight:700; color: var(--navy);}
+  p{margin: 0 0 0.85em 0;}
+  a{color: var(--navy); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px;}
+  a:hover{color: var(--navy-deep);}
+
+  .top-banner{
+    background: linear-gradient(135deg, var(--navy), var(--navy-deep));
+    color: var(--cream);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .top-banner::before{
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 30% 80%, rgba(74,144,184,0.4), transparent 60%),
+      radial-gradient(ellipse at 70% 20%, rgba(245,213,71,0.15), transparent 60%);
+    pointer-events: none;
+  }
+  .top-banner h1{color: var(--cream); position: relative;}
+  .top-banner .sub{
+    color: var(--harbor-light);
+    font-family:'Fraunces', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    margin-top: 0.5rem;
+    position: relative;
+  }
+  .ball-icon{
+    display: inline-block;
+    width: 40px; height: 40px;
+    background: var(--sail-white);
+    clip-path: polygon(50% 5%, 95% 95%, 5% 95%);
+    vertical-align: middle;
+    margin-left: 0.4rem;
+    position: relative;
+  }
+
+  nav.tabs{
+    background: var(--cream-deep);
+    border-bottom: 3px solid var(--navy);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tab-list{
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 0.5rem;
+    gap: 0.25rem;
+    flex-wrap: nowrap;
+    min-width: max-content;
+  }
+  .tab-btn{
+    background: transparent;
+    border: none;
+    padding: 0.95rem 0.9rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -3px;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover{color: var(--navy); background: rgba(74,144,184,0.12);}
+  .tab-btn.active{
+    color: var(--navy-deep);
+    border-bottom-color: var(--signal-yellow);
+    background: var(--cream);
+  }
+
+  main{max-width: 1200px; margin: 0 auto; padding: 2rem 1.25rem 4rem;}
+
+  .panel{display:none; animation: fadeIn 0.4s ease;}
+  .panel.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  .section-intro{
+    background: var(--cream-deep);
+    border-left: 4px solid var(--signal-red);
+    padding: 1.4rem 1.6rem;
+    border-radius: 0 14px 14px 0;
+    margin-bottom: 2rem;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--ink);
+  }
+
+  .card-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.1rem;
+    margin: 1.2rem 0;
+  }
+  .card{
+    background: var(--cream-deep);
+    border-radius: 18px;
+    padding: 1.4rem;
+    border: 2px solid transparent;
+    transition: transform 0.18s, box-shadow 0.18s;
+    box-shadow: 0 1px 3px rgba(15,41,68,0.05);
+  }
+  .card:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(30,58,95,0.12);
+    border-color: var(--harbor-light);
+  }
+  .card-icon{
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--harbor), var(--navy));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: var(--cream);
+    margin-bottom: 0.9rem;
+  }
+  .card h3{margin-bottom: 0.5rem;}
+  .card .summary{color: var(--ink-soft); font-size: 0.96rem;}
+
+  .cue{
+    display: block;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 0.92rem;
+    color: var(--navy);
+    margin-top: 0.65rem;
+    padding: 0.4rem 0.75rem;
+    background: rgba(74, 144, 184, 0.16);
+    border-left: 3px solid var(--harbor);
+    border-radius: 0 8px 8px 0;
+    line-height: 1.35;
+  }
+  .cue::before{content: '💬'; margin-right: 0.4rem; font-style: normal;}
+  .legend-item .cue, .warmup-item .cue{font-size: 0.84rem; margin-top: 0.4rem; padding: 0.3rem 0.6rem;}
+  .blk-cue{
+    display: block;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 0.82rem;
+    color: var(--signal-red-deep);
+    margin-top: 0.25rem;
+  }
+  .blk-cue::before{content: '💬 '; font-style: normal;}
+
+  .video-link{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--signal-red);
+    color: var(--cream);
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: 0.9rem;
+    box-shadow: 0 2px 6px rgba(199,62,58,0.25);
+  }
+  .video-link:hover{color: var(--cream); background: var(--signal-red-deep);}
+  .wk-vid{
+    display: inline-block;
+    background: var(--cream);
+    color: var(--signal-red-deep);
+    padding: 0.3rem 0.7rem;
+    border: 1.5px solid var(--signal-red);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: 0.7rem;
+  }
+  .wk-vid:hover{background: var(--signal-red); color: var(--cream);}
+  .game-vid{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.6rem;
+    background: transparent;
+    color: var(--signal-red-deep);
+    padding: 0.3rem 0.7rem;
+    border: 1.5px solid var(--signal-red);
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .game-vid:hover{background: var(--signal-red); color: var(--cream);}
+
+  .boat-wrap{
+    background: var(--cream-deep);
+    padding: 1.5rem;
+    border-radius: 18px;
+    margin: 1rem 0 2rem;
+  }
+  .boat-wrap svg{width:100%; height:auto; max-height:460px; display:block;}
+  .boat-title{
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--navy-deep);
+    margin-bottom: 0.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .boat-pill{
+    background: var(--brass);
+    color: var(--navy-deep);
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  .boat-pill.c420{background: var(--harbor); color: var(--cream);}
+  .boat-svg .water{fill: var(--harbor); opacity: 0.18;}
+  .boat-svg .hull{fill: var(--brass); stroke: var(--navy-deep); stroke-width: 2;}
+  .boat-svg .hull-c420{fill: var(--sail-white); stroke: var(--navy-deep); stroke-width: 2;}
+  .boat-svg .sail{fill: var(--sail-white); stroke: var(--navy-deep); stroke-width: 1.5;}
+  .boat-svg .spar{stroke: var(--navy-deep); stroke-width: 3; fill: none;}
+  .boat-svg .line{stroke: var(--ink-soft); stroke-width: 1.5; fill: none; stroke-dasharray: 4,3;}
+  .boat-svg .rope{stroke: var(--rope-tan); stroke-width: 2; fill: none;}
+  .boat-svg .foil{fill: var(--navy); opacity: 0.8;}
+  .boat-svg .pointer{stroke: var(--signal-red); stroke-width: 1.5; fill: none;}
+  .boat-svg .pointer-dot{fill: var(--signal-red);}
+  .boat-svg .label{font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 700; fill: var(--navy-deep);}
+  .boat-svg .label-sm{font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 600; fill: var(--ink-soft);}
+  .legend-item{
+    background: var(--cream-deep);
+    padding: 1rem 1.2rem;
+    border-radius: 12px;
+    border-left: 3px solid var(--harbor);
+  }
+  .legend-item strong{color: var(--navy); display: block; margin-bottom: 0.3rem;}
+  .court-legend{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0.7rem;
+  }
+
+  .format-card{
+    background: var(--cream-deep);
+    border-radius: 20px;
+    padding: 1.6rem;
+    margin: 1.2rem 0;
+    border-top: 5px solid var(--harbor);
+  }
+  .format-card.fmt-A{border-top-color: var(--brass);}
+  .format-card.fmt-B{border-top-color: var(--harbor);}
+  .format-card.fmt-C{border-top-color: var(--signal-red);}
+  .format-card.fmt-D{border-top-color: #6b4f8f;}
+  .format-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 0.7rem;
+  }
+  .format-pill{
+    display: inline-block;
+    padding: 0.35rem 0.85rem;
+    background: var(--harbor);
+    color: var(--cream);
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+  }
+  .fmt-A .format-pill{background: var(--brass); color: var(--navy-deep);}
+  .fmt-B .format-pill{background: var(--harbor); color: var(--cream);}
+  .fmt-C .format-pill{background: var(--signal-red); color: var(--cream);}
+  .fmt-D .format-pill{background: #6b4f8f; color: var(--cream);}
+  .format-versions{display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1rem;}
+  @media (max-width: 720px){.format-versions{grid-template-columns: 1fr;}}
+  .version-block{background: var(--cream); padding: 1.1rem 1.2rem; border-radius: 14px;}
+  .version-block h4{
+    color: var(--navy);
+    margin-bottom: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .version-block .duration{
+    background: var(--navy);
+    color: var(--cream);
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .block-list{list-style: none; padding: 0; margin: 0;}
+  .block-list li{padding: 0.55rem 0; border-bottom: 1px dashed var(--cream-deep); display: flex; gap: 0.7rem;}
+  .block-list li:last-child{border-bottom: none;}
+  .blk-time{
+    background: var(--cream-deep);
+    color: var(--ink-soft);
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    height: fit-content;
+    min-width: 48px;
+    text-align: center;
+  }
+  .blk-name{font-weight: 700; color: var(--navy-deep); font-size: 0.94rem;}
+  .blk-desc{display: block; font-size: 0.86rem; color: var(--ink-soft); margin-top: 0.15rem;}
+
+  .phase-header{
+    background: linear-gradient(135deg, var(--navy), var(--navy-deep));
+    color: var(--cream);
+    padding: 1.2rem 1.5rem;
+    border-radius: 14px;
+    margin: 2rem 0 1rem;
+  }
+  .phase-header h3{color: var(--cream); margin-bottom: 0.3rem;}
+  .phase-header p{margin: 0; color: var(--harbor-light); font-family: 'Fraunces', serif; font-style: italic;}
+  .week-grid{display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.75rem;}
+  .week-card{
+    background: var(--cream-deep);
+    padding: 0.95rem 1.1rem;
+    border-radius: 12px;
+    border-left: 4px solid var(--harbor);
+  }
+  .week-card.fmt-A{border-left-color: var(--brass);}
+  .week-card.fmt-B{border-left-color: var(--harbor);}
+  .week-card.fmt-C{border-left-color: var(--signal-red);}
+  .week-card.fmt-D{border-left-color: #6b4f8f;}
+  .wk-num{
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--signal-red-deep);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .fmt-pill{padding: 0.05rem 0.45rem; border-radius: 5px; font-size: 0.7rem;}
+  .fmt-pill.A{background: var(--brass); color: var(--navy-deep);}
+  .fmt-pill.B{background: var(--harbor); color: var(--cream);}
+  .fmt-pill.C{background: var(--signal-red); color: var(--cream);}
+  .fmt-pill.D{background: #6b4f8f; color: var(--cream);}
+  .week-card h4{color: var(--navy-deep); margin: 0.15rem 0 0.4rem; font-size: 1rem;}
+  .week-card p{margin: 0; font-size: 0.86rem; color: var(--ink-soft);}
+
+  .warmup-grid{display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; margin: 1.2rem 0 2rem;}
+  .warmup-item{
+    background: var(--cream-deep);
+    padding: 1rem 1.15rem;
+    border-radius: 12px;
+    border-left: 4px solid var(--brass);
+  }
+  .warmup-item h4{color: var(--navy); margin-bottom: 0.35rem; font-size: 1rem;}
+  .warmup-item p{margin: 0; font-size: 0.86rem; color: var(--ink-soft);}
+
+  .pull-quote{
+    background: linear-gradient(135deg, var(--navy), var(--navy-deep));
+    color: var(--cream);
+    padding: 1.6rem 2rem;
+    border-radius: 16px;
+    margin: 2rem 0;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    text-align: center;
+    position: relative;
+  }
+  .pull-quote::before, .pull-quote::after{
+    content: '"';
+    color: var(--signal-yellow);
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 0.4;
+  }
+  .pull-quote::before{margin-right: 0.4rem;}
+  .pull-quote::after{margin-left: 0.4rem;}
+
+  .story-page{
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    background: var(--cream-deep);
+    padding: 1.5rem;
+    border-radius: 16px;
+    margin: 1rem 0;
+  }
+  .story-page .img{
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, var(--harbor), var(--navy));
+    border-radius: 16px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+  }
+  .story-page .text{font-size: 1.2rem; font-family: 'Fraunces', serif; font-weight: 500;}
+  .story-num{
+    display: block;
+    font-size: 0.78rem;
+    color: var(--signal-red-deep);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.25rem;
+  }
+
+  .song-card{background: linear-gradient(135deg, #fffaeb, var(--cream)); border: 2px solid var(--cream-deep);}
+  .song-card .song-id{font-size: 0.72rem; color: var(--ink-soft); font-family: 'Courier New', monospace; margin-top: 0.5rem; opacity: 0.65;}
+  .play-button{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: linear-gradient(135deg, var(--navy), var(--navy-deep));
+    color: var(--cream);
+    padding: 0.6rem 1.2rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: 0.8rem;
+    box-shadow: 0 3px 10px rgba(30,58,95,0.25);
+  }
+  .play-button:hover{color: var(--signal-yellow);}
+  .play-button .icon{
+    font-size: 1.05rem;
+    background: var(--signal-yellow);
+    color: var(--navy-deep);
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .song-add{
+    background: var(--cream-deep);
+    border: 2.5px dashed var(--navy);
+    border-radius: 18px;
+    padding: 1.4rem;
+    text-align: center;
+  }
+  .song-add ol{text-align: left; margin: 0.8rem 0 0 1.2rem; color: var(--ink-soft); font-size: 0.9rem;}
+  .song-uses{display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.7rem; margin-top: 1rem;}
+  .song-use{background: var(--sail-white); border-radius: 12px; padding: 0.85rem 1rem; border-left: 3px solid var(--brass);}
+  .song-use h4{font-size: 0.95rem; margin-bottom: 0.2rem;}
+  .song-use p{font-size: 0.86rem; color: var(--ink-soft); margin: 0;}
+
+  .resource-block{background: var(--cream-deep); padding: 1.5rem 1.7rem; border-radius: 16px; margin: 1rem 0;}
+  .resource-block h3{color: var(--navy); margin-bottom: 0.7rem; border-bottom: 2px solid var(--harbor); padding-bottom: 0.5rem;}
+  .resource-block ul{margin: 0.6rem 0 0 1.2rem; color: var(--ink-soft);}
+  .resource-block ul li{margin-bottom: 0.4rem;}
+
+  .knot-card{
+    background: var(--cream-deep);
+    padding: 1.3rem 1.4rem;
+    border-radius: 14px;
+    border-left: 4px solid var(--rope-tan);
+  }
+  .knot-card h4{font-family: 'Fraunces', serif; font-size: 1.15rem; color: var(--navy-deep); margin-bottom: 0.4rem;}
+  .knot-card .knot-when{font-size: 0.85rem; color: var(--ink-soft); font-style: italic; margin-bottom: 0.5rem;}
+  .knot-card ol{margin-left: 1.2rem; font-size: 0.92rem; color: var(--ink-soft);}
+  .knot-card ol li{margin-bottom: 0.3rem;}
+
+  .pos-clock{background: var(--cream-deep); padding: 1.4rem; border-radius: 18px; margin: 1.2rem 0; text-align: center;}
+  .pos-clock svg{max-width: 480px; width:100%; height:auto;}
+
+  @media print{
+    .tabs{display:none}
+    .panel{display:block !important; page-break-after: always;}
+    body{background: white;}
+  }
+  @media (max-width: 640px){
+    main{padding: 1.25rem 0.85rem 3rem;}
+    .top-banner{padding: 1.5rem 1rem;}
+    .story-page{flex-direction:column; text-align:center; padding: 1.4rem 1.1rem;}
+    .story-page .text{font-size: 1.1rem;}
+  }
+
+  body {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  input, textarea {-webkit-user-select: text; user-select: text;}
+  #video-overlay{
+    position: fixed; inset: 0; background: #000;
+    z-index: 10000; display: none; flex-direction: column;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  #video-overlay.show{display: flex;}
+  #video-overlay-bar{
+    background: var(--navy-deep); color: var(--cream);
+    padding: 1rem 1.25rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-shrink: 0;
+  }
+  #video-overlay-back{
+    background: var(--signal-yellow); color: var(--navy-deep);
+    border: none; padding: 0.7rem 1.4rem;
+    border-radius: 999px; font-size: 1.05rem; font-weight: 800;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  #video-overlay-back:active{transform: scale(0.97);}
+  #video-overlay-title{
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem; font-weight: 600;
+    flex: 1; text-align: center; margin: 0 1rem;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  #video-overlay-frame-wrap{flex: 1; background: #000; position: relative;}
+  #video-overlay-frame{width: 100%; height: 100%; border: none;}
+</style>
+</head>
+<body>
+
+<header class="top-banner">
+  <h1>Nicolas's Sailing Playbook <span class="ball-icon"></span></h1>
+  <p class="sub">A picture guide to the boats, the wind, the knots, and the joy of the water — for two brothers, on land first, then sailing.</p>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="tab-list" role="tablist">
+    <button class="tab-btn active" data-tab="welcome">🏁 Start Here</button>
+    <button class="tab-btn" data-tab="boats">⛵ The Boats</button>
+    <button class="tab-btn" data-tab="rules">📋 Rules &amp; Safety</button>
+    <button class="tab-btn" data-tab="skills">🎯 Skills &amp; Sails</button>
+    <button class="tab-btn" data-tab="program">📅 Lesson Plans</button>
+    <button class="tab-btn" data-tab="games">🎮 Fun Games</button>
+    <button class="tab-btn" data-tab="story">📖 Sailing Story</button>
+    <button class="tab-btn" data-tab="songs">🎵 Sailing Songs</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- WELCOME -->
+<section class="panel active" id="welcome">
+  <div class="section-intro">
+    Welcome, Nicolas. Today you start learning to sail. You and your brother Alexander — two brothers, two boats, one big sport that you can love and do your whole lives. The plan: <strong>learn it on land first</strong>. Every part of the boat. Every knot. The wind. The dock. The dolly. Then — when you know the words and the parts and the pieces — we go on the water. Sailing is not about being fast. It's about being curious about the wind, taking care of your boat, and being a great teammate. Take your time. Look at the pictures. Watch a video. Try a knot.
+  </div>
+
+  <h2>What's inside this playbook</h2>
+  <div class="card-grid" style="margin-top:1.2rem">
+    <div class="card">
+      <div class="card-icon">⛵</div>
+      <h3>The Boats</h3>
+      <p class="summary">Two boats you'll learn on: the <strong>Opti</strong> (one sailor, small boat — great for solo practice) and the <strong>C420</strong> (two sailors, bigger boat — perfect for you and Alexander together). Every part labeled. Every line named.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📋</div>
+      <h3>Rules &amp; Safety</h3>
+      <p class="summary">10 safety rules that keep sailors safe. PFDs always. Watch the boom. Capsize is normal — here's what to do.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎯</div>
+      <h3>Skills &amp; Sails</h3>
+      <p class="summary">Knots. Points of sail. Rigging. Tacking. Jibing. How wind makes a boat go. Capsize recovery.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📅</div>
+      <h3>Lesson Plans</h3>
+      <p class="summary">Four lesson formats that roll in over the year — starting with <strong>land only</strong> for the first 6 weeks. 30-min and 60-min versions for Coach and Daddy.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎮</div>
+      <h3>Fun Games</h3>
+      <p class="summary">Brother games. Knot races. Wind detective. Boat-parts treasure hunt. Things to play before, between, and after sailing.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📖</div>
+      <h3>Your Sailing Story</h3>
+      <p class="summary">A picture story about going to a sailing lesson — what to expect, what to do, what to feel. Read it together before the day.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎵</div>
+      <h3>Sailing Songs</h3>
+      <p class="summary">Custom Suno songs made just for you. Listen before practice to get ready, or after a great sail to celebrate. Add new ones anytime.</p>
+    </div>
+  </div>
+
+  <div class="pull-quote">
+    The wind doesn't care if you're new. It just blows. Learn to read it, and the wind will carry you anywhere.
+  </div>
+</section>
+
+<!-- THE BOATS -->
+<section class="panel" id="boats">
+  <div class="section-intro">
+    Two boats. Different sizes. Different names. Both teach you how to sail. We learn every part on land — touch it, name it, point to it — before we go on the water. When you know the boat, you can sail the boat.
+  </div>
+
+  <!-- OPTI -->
+  <h2 class="boat-title">The Opti <span class="boat-pill">OPTIMIST · ONE SAILOR</span></h2>
+  <p style="color:var(--ink-soft); margin-bottom:1rem">The Optimist (or "Opti") is the most-sailed kids' boat in the world. One sailor. One sail. Small and stable. The boat where most champion sailors learned to sail. Your first boat.</p>
+
+  <div class="boat-wrap">
+    <svg class="boat-svg" viewBox="0 0 800 440" xmlns="http://www.w3.org/2000/svg" aria-label="Optimist sailboat diagram">
+      <!-- Water/ground line at bottom -->
+      <rect x="0" y="380" width="800" height="60" class="water"/>
+      <line x1="0" y1="380" x2="800" y2="380" stroke="#4a90b8" stroke-width="1" opacity="0.3"/>
+
+      <!-- Daggerboard (under hull) -->
+      <rect x="395" y="290" width="14" height="100" class="foil" rx="2"/>
+      <!-- Rudder + tiller -->
+      <rect x="588" y="295" width="12" height="80" class="foil" rx="2" transform="rotate(8 594 335)"/>
+      <line x1="595" y1="300" x2="495" y2="280" class="spar"/>
+      <!-- Hiking stick (extension) -->
+      <line x1="495" y1="280" x2="455" y2="270" class="spar" stroke-width="2"/>
+
+      <!-- Hull (pram shape) -->
+      <path d="M 270 290 L 270 320 Q 270 340 285 348 L 595 348 Q 612 340 612 320 L 612 290 Z" class="hull"/>
+      <!-- Inside cockpit -->
+      <path d="M 290 295 L 290 312 Q 290 332 304 338 L 578 338 Q 595 332 595 312 L 595 295" fill="#a37e3a" stroke="#0f2944" stroke-width="1.5" opacity="0.7"/>
+
+      <!-- Mast -->
+      <line x1="440" y1="290" x2="440" y2="80" class="spar"/>
+      <!-- Boom -->
+      <line x1="442" y1="285" x2="560" y2="265" class="spar"/>
+      <!-- Sprit -->
+      <line x1="440" y1="225" x2="565" y2="100" class="spar" stroke-width="2.5"/>
+
+      <!-- Sail (quadrilateral - Opti sprit sail) -->
+      <polygon points="442,90 568,105 564,265 442,285" class="sail"/>
+      <!-- Sail tell-tale -->
+      <line x1="500" y1="175" x2="495" y2="190" class="rope" stroke-width="1"/>
+
+      <!-- Sheet line (mainsheet) -->
+      <path d="M 558 265 Q 540 290 460 305 L 440 305" class="rope"/>
+
+      <!-- Painter (bow line) -->
+      <path d="M 270 295 Q 250 290 240 285" class="rope"/>
+
+      <!-- Bailer -->
+      <rect x="320" y="305" width="20" height="10" fill="#c73e3a" stroke="#0f2944" stroke-width="1"/>
+
+      <!-- Hiking strap (inside cockpit) -->
+      <line x1="330" y1="318" x2="555" y2="318" class="rope" stroke-width="1.5"/>
+
+      <!-- Labels and pointers -->
+      <!-- Mast -->
+      <line x1="440" y1="70" x2="440" y2="50" class="pointer"/>
+      <text x="440" y="42" text-anchor="middle" class="label">MAST</text>
+
+      <!-- Sail -->
+      <line x1="500" y1="160" x2="660" y2="160" class="pointer"/>
+      <text x="665" y="164" class="label">SAIL</text>
+
+      <!-- Sprit -->
+      <line x1="500" y1="160" x2="660" y2="100" class="pointer"/>
+      <text x="665" y="100" class="label">SPRIT</text>
+
+      <!-- Boom -->
+      <line x1="500" y1="275" x2="660" y2="240" class="pointer"/>
+      <text x="665" y="244" class="label">BOOM</text>
+
+      <!-- Bow -->
+      <line x1="270" y1="320" x2="200" y2="320" class="pointer"/>
+      <text x="195" y="324" text-anchor="end" class="label">BOW (front)</text>
+
+      <!-- Stern -->
+      <line x1="612" y1="320" x2="700" y2="350" class="pointer"/>
+      <text x="705" y="354" class="label">STERN (back)</text>
+
+      <!-- Hull -->
+      <line x1="450" y1="350" x2="140" y2="395" class="pointer"/>
+      <text x="135" y="399" text-anchor="end" class="label">HULL</text>
+
+      <!-- Cockpit -->
+      <line x1="430" y1="318" x2="430" y2="370" class="pointer"/>
+      <text x="430" y="380" text-anchor="middle" class="label">COCKPIT</text>
+
+      <!-- Daggerboard -->
+      <line x1="402" y1="390" x2="190" y2="425" class="pointer"/>
+      <text x="185" y="430" text-anchor="end" class="label">DAGGERBOARD</text>
+
+      <!-- Rudder -->
+      <line x1="600" y1="375" x2="710" y2="395" class="pointer"/>
+      <text x="715" y="399" class="label">RUDDER</text>
+
+      <!-- Tiller -->
+      <line x1="540" y1="285" x2="540" y2="220" class="pointer"/>
+      <text x="540" y="212" text-anchor="middle" class="label">TILLER</text>
+
+      <!-- Hiking stick (extension) -->
+      <line x1="475" y1="275" x2="375" y2="200" class="pointer"/>
+      <text x="370" y="195" text-anchor="end" class="label">HIKING STICK</text>
+
+      <!-- Mainsheet -->
+      <line x1="510" y1="295" x2="610" y2="425" class="pointer"/>
+      <text x="615" y="425" class="label">MAINSHEET</text>
+
+      <!-- Bailer -->
+      <line x1="330" y1="312" x2="330" y2="395" class="pointer"/>
+      <text x="330" y="408" text-anchor="middle" class="label">BAILER</text>
+
+      <!-- Painter -->
+      <line x1="245" y1="289" x2="245" y2="265" class="pointer"/>
+      <text x="245" y="257" text-anchor="middle" class="label">PAINTER</text>
+
+      <!-- Hiking strap -->
+      <line x1="380" y1="318" x2="380" y2="370" class="pointer"/>
+      <text x="380" y="380" text-anchor="middle" class="label">HIKING STRAP</text>
+
+      <!-- Gooseneck -->
+      <circle cx="442" cy="285" r="3" fill="#c73e3a"/>
+      <line x1="442" y1="285" x2="350" y2="240" class="pointer"/>
+      <text x="345" y="235" text-anchor="end" class="label">GOOSENECK</text>
+    </svg>
+  </div>
+
+  <h3 style="margin: 1.2rem 0 0.7rem">The parts of the Opti</h3>
+  <div class="court-legend">
+    <div class="legend-item"><strong>Hull</strong> The body of the boat. The thing you sit in. Made of fiberglass. It floats!<span class="cue">"This is my boat."</span></div>
+    <div class="legend-item"><strong>Bow</strong> The FRONT of the boat. Where the painter (bow line) attaches.<span class="cue">"Bow = front."</span></div>
+    <div class="legend-item"><strong>Stern</strong> The BACK of the boat. Where the rudder hangs.<span class="cue">"Stern = back."</span></div>
+    <div class="legend-item"><strong>Cockpit</strong> The space inside the hull. Where you sit. Where the bailer lives.<span class="cue">"My seat."</span></div>
+    <div class="legend-item"><strong>Mast</strong> The tall pole that holds up the sail. Goes straight up from the deck.<span class="cue">"Holds the sail high."</span></div>
+    <div class="legend-item"><strong>Boom</strong> The horizontal pole at the bottom of the sail. <strong>Watch out — it swings!</strong><span class="cue">"Duck for the boom."</span></div>
+    <div class="legend-item"><strong>Sprit</strong> The diagonal pole that holds the top of the sail tight. The Opti's special feature.<span class="cue">"Holds the peak."</span></div>
+    <div class="legend-item"><strong>Sail</strong> The white cloth. It catches the wind. The engine of the boat.<span class="cue">"Catches the wind."</span></div>
+    <div class="legend-item"><strong>Gooseneck</strong> The hinge that connects the boom to the mast. Lets the boom swing.<span class="cue">"The boom's hinge."</span></div>
+    <div class="legend-item"><strong>Daggerboard</strong> The fin under the boat. Stops the boat from sliding sideways in the wind.<span class="cue">"Keeps me going straight."</span></div>
+    <div class="legend-item"><strong>Rudder</strong> The flat fin at the back. Turns the boat. Controlled by the tiller.<span class="cue">"Steers the boat."</span></div>
+    <div class="legend-item"><strong>Tiller</strong> The handle attached to the rudder. Push or pull it to turn.<span class="cue">"Push to turn left."</span></div>
+    <div class="legend-item"><strong>Hiking Stick</strong> The extension on the tiller. Lets you steer while leaning out (hiking).<span class="cue">"Tiller extender."</span></div>
+    <div class="legend-item"><strong>Mainsheet</strong> The rope that controls the sail in and out. Your most important line.<span class="cue">"Pulls the sail in."</span></div>
+    <div class="legend-item"><strong>Hiking Strap</strong> The strap inside the cockpit. Hook your feet under to lean out.<span class="cue">"Feet under, lean out."</span></div>
+    <div class="legend-item"><strong>Bailer</strong> The scoop or sponge for getting water OUT of the boat.<span class="cue">"Gets water out."</span></div>
+    <div class="legend-item"><strong>Painter</strong> The rope at the BOW. Used to tie the boat to the dock or the dolly.<span class="cue">"Tie-up rope."</span></div>
+  </div>
+
+  <p style="margin-top:1.5rem"><a class="video-link" href="https://www.youtube.com/watch?v=yXcxzHwBvXI" target="_blank" rel="noopener">▶ Opti parts &amp; rigging walkthrough</a></p>
+
+  <!-- C420 -->
+  <h2 class="boat-title" style="margin-top: 3rem">The C420 <span class="boat-pill c420">CLUB 420 · TWO SAILORS</span></h2>
+  <p style="color:var(--ink-soft); margin-bottom:1rem">The Club 420 (or "C420") is a bigger boat. <strong>Two sailors</strong> — a skipper (drives the boat, holds the tiller and mainsheet) and a crew (handles the jib, watches the wind). Your boat with Alexander. You can take turns being skipper.</p>
+
+  <div class="boat-wrap">
+    <svg class="boat-svg" viewBox="0 0 800 440" xmlns="http://www.w3.org/2000/svg" aria-label="Club 420 sailboat diagram">
+      <!-- Water/ground line -->
+      <rect x="0" y="380" width="800" height="60" class="water"/>
+      <line x1="0" y1="380" x2="800" y2="380" stroke="#4a90b8" stroke-width="1" opacity="0.3"/>
+
+      <!-- Centerboard (under hull) -->
+      <rect x="395" y="290" width="14" height="100" class="foil" rx="2"/>
+      <!-- Rudder + tiller -->
+      <rect x="623" y="295" width="12" height="80" class="foil" rx="2" transform="rotate(8 629 335)"/>
+      <line x1="630" y1="300" x2="500" y2="278" class="spar"/>
+      <line x1="500" y1="278" x2="450" y2="265" class="spar" stroke-width="2"/>
+
+      <!-- Hull (pointed bow C420 shape) -->
+      <path d="M 200 320 Q 220 295 270 290 L 595 290 Q 620 290 625 305 L 625 330 Q 620 350 600 355 L 285 355 Q 220 348 200 320 Z" class="hull-c420"/>
+      <!-- Deck line -->
+      <line x1="270" y1="298" x2="595" y2="298" stroke="#1e3a5f" stroke-width="1" opacity="0.5"/>
+      <!-- Cockpit -->
+      <path d="M 320 305 L 320 330 Q 320 345 335 350 L 565 350 Q 580 345 580 330 L 580 305" fill="#b0d4e6" opacity="0.5" stroke="#0f2944" stroke-width="1"/>
+
+      <!-- Mast -->
+      <line x1="425" y1="290" x2="425" y2="55" class="spar"/>
+      <!-- Boom -->
+      <line x1="427" y1="295" x2="565" y2="278" class="spar"/>
+      <!-- Forestay (rope from mast top to bow) -->
+      <line x1="425" y1="65" x2="210" y2="305" class="rope" stroke-width="1.5"/>
+      <!-- Shrouds (lines from mast to sides) -->
+      <line x1="425" y1="100" x2="365" y2="297" class="rope" stroke-width="1.5"/>
+
+      <!-- Mainsail -->
+      <polygon points="427,65 427,295 565,278" class="sail"/>
+      <!-- Jib (smaller sail in front) -->
+      <polygon points="425,75 425,235 215,300" class="sail" opacity="0.95"/>
+
+      <!-- Jib sheet -->
+      <path d="M 220 295 Q 290 305 360 320" class="rope"/>
+      <!-- Mainsheet -->
+      <path d="M 560 285 Q 540 320 450 335" class="rope"/>
+      <!-- Vang (rope from boom to mast base) -->
+      <line x1="470" y1="290" x2="425" y2="295" class="rope" stroke-width="1.5"/>
+
+      <!-- Trapeze wire (hanging from mast) -->
+      <line x1="425" y1="160" x2="395" y2="320" class="rope" stroke="#c9a87a" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+      <!-- Labels and pointers -->
+      <line x1="425" y1="45" x2="425" y2="25" class="pointer"/>
+      <text x="425" y="18" text-anchor="middle" class="label">MAST</text>
+
+      <line x1="475" y1="160" x2="660" y2="135" class="pointer"/>
+      <text x="665" y="139" class="label">MAINSAIL</text>
+
+      <line x1="320" y1="170" x2="140" y2="120" class="pointer"/>
+      <text x="135" y="116" text-anchor="end" class="label">JIB (front sail)</text>
+
+      <line x1="500" y1="288" x2="660" y2="250" class="pointer"/>
+      <text x="665" y="254" class="label">BOOM</text>
+
+      <line x1="315" y1="265" x2="180" y2="240" class="pointer"/>
+      <text x="175" y="244" text-anchor="end" class="label">FORESTAY</text>
+
+      <line x1="395" y1="200" x2="350" y2="170" class="pointer"/>
+      <text x="345" y="166" text-anchor="end" class="label">SHROUD</text>
+
+      <line x1="200" y1="320" x2="120" y2="320" class="pointer"/>
+      <text x="115" y="324" text-anchor="end" class="label">BOW (pointed)</text>
+
+      <line x1="625" y1="320" x2="710" y2="320" class="pointer"/>
+      <text x="715" y="324" class="label">STERN</text>
+
+      <line x1="455" y1="320" x2="455" y2="375" class="pointer"/>
+      <text x="455" y="385" text-anchor="middle" class="label">COCKPIT</text>
+
+      <line x1="450" y1="340" x2="540" y2="425" class="pointer"/>
+      <text x="545" y="425" class="label">MAINSHEET</text>
+
+      <line x1="345" y1="335" x2="300" y2="395" class="pointer"/>
+      <text x="295" y="395" text-anchor="end" class="label">JIB SHEET</text>
+
+      <line x1="402" y1="390" x2="160" y2="425" class="pointer"/>
+      <text x="155" y="430" text-anchor="end" class="label">CENTERBOARD</text>
+
+      <line x1="635" y1="375" x2="715" y2="395" class="pointer"/>
+      <text x="720" y="399" class="label">RUDDER</text>
+
+      <line x1="475" y1="275" x2="500" y2="200" class="pointer"/>
+      <text x="500" y="195" text-anchor="middle" class="label">TILLER</text>
+
+      <line x1="448" y1="293" x2="448" y2="395" class="pointer"/>
+      <text x="448" y="408" text-anchor="middle" class="label">VANG</text>
+
+      <line x1="410" y1="225" x2="370" y2="220" class="pointer"/>
+      <text x="365" y="224" text-anchor="end" class="label-sm">TRAPEZE WIRE</text>
+    </svg>
+  </div>
+
+  <h3 style="margin: 1.2rem 0 0.7rem">What's different on the C420</h3>
+  <div class="court-legend">
+    <div class="legend-item"><strong>Two Sails</strong> The big <strong>mainsail</strong> (behind the mast) AND the smaller <strong>jib</strong> (in front of the mast). More wind = more speed.<span class="cue">"Two sails. Two jobs."</span></div>
+    <div class="legend-item"><strong>Pointed Bow</strong> Not flat like the Opti — pointed, like a knife. Cuts through the water faster.<span class="cue">"Pointed. Fast."</span></div>
+    <div class="legend-item"><strong>Jib Sheets</strong> Two ropes (one on each side) that control the jib. The crew handles these.<span class="cue">"Crew's job."</span></div>
+    <div class="legend-item"><strong>Forestay</strong> The wire from the top of the mast to the bow. Holds the mast forward.<span class="cue">"Holds the mast forward."</span></div>
+    <div class="legend-item"><strong>Shrouds</strong> Two wires from the mast to the sides of the boat. Hold the mast up.<span class="cue">"Hold the mast up."</span></div>
+    <div class="legend-item"><strong>Centerboard</strong> Like the daggerboard but PIVOTS up and down. Same job — stops sideways drift.<span class="cue">"Same job as daggerboard."</span></div>
+    <div class="legend-item"><strong>Vang</strong> A rope that pulls the boom DOWN. Helps the sail keep its shape.<span class="cue">"Pulls boom down."</span></div>
+    <div class="legend-item"><strong>Trapeze Wire</strong> An optional wire that lets the crew lean way out over the water. Only when ready.<span class="cue">"Lean way out (later)."</span></div>
+    <div class="legend-item"><strong>Skipper</strong> The sailor at the back. Holds the tiller and the mainsheet. Drives the boat.<span class="cue">"I'm driving."</span></div>
+    <div class="legend-item"><strong>Crew</strong> The sailor in front. Handles the jib and watches the wind. Talks to the skipper.<span class="cue">"I see the wind."</span></div>
+  </div>
+
+  <p style="margin-top:1.5rem"><a class="video-link" href="https://www.youtube.com/watch?v=zPoNHb1l7ic" target="_blank" rel="noopener">▶ C420 rigging tips &amp; tricks</a></p>
+
+  <!-- STAGE PROGRESSION -->
+  <h3 style="margin: 2rem 0 0.7rem">Sailing grows with you</h3>
+  <p style="color:var(--ink-soft); margin-bottom:1rem">Sailing has stages. Each stage teaches different things. We start on land — get to know the boat, the knots, the wind. Then we go to the dock. Then on the water. Then we become real sailors. There is no rush. Every great sailor started where you are.</p>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon" style="background:linear-gradient(135deg,var(--brass),var(--brass-deep))">🌱</div>
+      <h3>Land Stage</h3>
+      <p class="summary"><strong>What you learn here:</strong> every part of the boat. Tie 5 knots with your eyes closed. Put on your PFD by yourself. Push the boat on the dolly. <strong>Weeks 1–6 are land only. No water yet.</strong></p>
+      <span class="cue">"I know my boat."</span>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:linear-gradient(135deg,var(--harbor),var(--navy))">🛟</div>
+      <h3>Dock Stage</h3>
+      <p class="summary"><strong>What you learn here:</strong> rig the boat from start to finish. Walk it to the water on the dolly. Practice capsize recovery in shallow water. Check the wind before launching.</p>
+      <span class="cue">"I can rig my boat."</span>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:linear-gradient(135deg,var(--signal-red),var(--signal-red-deep))">🎯</div>
+      <h3>Tiller Stage</h3>
+      <p class="summary"><strong>What you learn here:</strong> sail on the water. Hold the tiller. Feel the wind. Tack — turn the bow through the wind. The boat goes where YOU steer it.</p>
+      <span class="cue">"I'm sailing."</span>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:linear-gradient(135deg,#6b4f8f,#4a3a6b);color:var(--cream)">⚓</div>
+      <h3>Sailor Stage</h3>
+      <p class="summary"><strong>What you learn here:</strong> the full sport. Capsize confident. Sail together as brothers on the C420. Read the wind. Maybe a race. By now your hands, your boat, and your spirit are all yours. You're a sailor for life.</p>
+      <span class="cue">"My wind. My boat. Forever."</span>
+    </div>
+  </div>
+</section>
+
+<!-- RULES & SAFETY -->
+<section class="panel" id="rules">
+  <div class="section-intro">
+    Sailing safety rules keep you alive on the water. Some are about you. Some are about the boat. Some are about being a great teammate. Once you know them, every sail is a happy sail.
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🦺</div>
+      <h3>1. PFD always on, always zipped</h3>
+      <p class="summary">The PFD (life jacket) goes on BEFORE you touch the boat. It stays on the WHOLE time you're on the dock or on the water. Even if you can swim. No exceptions.</p>
+      <span class="cue">"PFD on. Zipped up."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Sailing safety for kids</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">👂</div>
+      <h3>2. Listen to Coach</h3>
+      <p class="summary">Coach is the boss on the dock and on the water. If they say something, you listen right away. Especially when they're in the safety boat.</p>
+      <span class="cue">"Coach is the boss."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Sailing safety</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">👋</div>
+      <h3>3. Never sail alone</h3>
+      <p class="summary">Always with a grown-up or a coach watching. Even on the dock. Even in shallow water. Sailing is a team sport from the very first day.</p>
+      <span class="cue">"Always with a grown-up."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Sailing safety</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚠️</div>
+      <h3>4. Watch the boom</h3>
+      <p class="summary">The boom is the horizontal pole at the bottom of the sail. When the boat turns, it SWINGS — fast and hard. Always know where the boom is. <strong>DUCK</strong> when it moves.</p>
+      <span class="cue">"Duck. Boom is coming."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Boom safety</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌊</div>
+      <h3>5. Capsize is normal</h3>
+      <p class="summary">Every sailor capsizes. It's not scary — it's part of sailing. You stay calm. You stay with the boat. You climb on the centerboard. You right the boat. You climb back in.</p>
+      <span class="cue">"Capsize. Stay calm. Stand on the board."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=Td_a0K6y6Vg" target="_blank" rel="noopener">▶ Capsize recovery</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🛥️</div>
+      <h3>6. Stay WITH the boat</h3>
+      <p class="summary">If you capsize: <strong>stay with the boat</strong>. Never swim for shore. The boat floats. The boat is easy to find. You are not. The safety boat finds the boat first.</p>
+      <span class="cue">"Stay with the boat."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=Td_a0K6y6Vg" target="_blank" rel="noopener">▶ Capsize recovery</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌤️</div>
+      <h3>7. Check the weather</h3>
+      <p class="summary">Before sailing, check the wind and the sky. Too much wind? No sailing today. Lightning in the forecast? No sailing. Coach decides — and Coach is always right about the weather.</p>
+      <span class="cue">"Check the sky first."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Sailing safety</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🚦</div>
+      <h3>8. Starboard has right of way</h3>
+      <p class="summary">When two boats are about to meet: the boat with the wind on its STARBOARD side (right side) keeps going. The other boat moves. It's like a traffic rule.</p>
+      <span class="cue">"Starboard goes. Port gives way."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Right of way</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🚶</div>
+      <h3>9. Walk on the dock</h3>
+      <p class="summary">The dock is wet, slippery, and full of cleats to trip on. Always walk. Never run. Watch where your feet go.</p>
+      <span class="cue">"Walking feet on the dock."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Dock safety</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🤝</div>
+      <h3>10. Be a great fleet-mate</h3>
+      <p class="summary">Help your brother rig his boat. Cheer when someone has a good run. Help carry the boats up the ramp. Say "good sail!" at the end. The fleet sails together.</p>
+      <span class="cue">"Help each other. Cheer each other."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Sailing community</a>
+    </div>
+  </div>
+
+  <div class="pull-quote">
+    A good sailor isn't the one who never capsizes. A good sailor is the one who knows what to do when they do.
+  </div>
+</section>
+
+<!-- SKILLS & SAILS -->
+<section class="panel" id="skills">
+  <div class="section-intro">
+    Skills come in pieces. Learn the pieces on land. Practice the pieces by the dock. Put them together on the water. The order matters: knots first, then the wind, then the boat, then the sail.
+  </div>
+
+  <!-- KNOTS -->
+  <h2 style="margin-bottom:0.8rem">The 5 Sailor's Knots</h2>
+  <p style="color:var(--ink-soft); margin-bottom:1.2rem">Knots are the ABCs of sailing. Practice them at home with a shoelace, a charging cable, or a piece of rope. Get fast. Get blindfolded-fast. <strong>If you can tie a bowline, you're a sailor.</strong></p>
+  <div class="card-grid">
+    <div class="knot-card">
+      <h4>1. Figure 8 (Stopper)</h4>
+      <p class="knot-when">When? At the end of every line — stops the rope from sliding through a block or pulley.</p>
+      <ol>
+        <li>Make a loop near the end of the rope.</li>
+        <li>Wrap the working end around the standing line.</li>
+        <li>Bring it back up through the loop.</li>
+        <li>Pull tight — it looks like a figure 8.</li>
+      </ol>
+      <span class="cue">"Stops the rope."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=L-SWGGN3nsM" target="_blank" rel="noopener">▶ Knot tutorial</a>
+    </div>
+    <div class="knot-card">
+      <h4>2. Bowline (King of Knots)</h4>
+      <p class="knot-when">When? To make a loop in the end of a line — for tying onto a mooring or a sail. Won't slip. Won't jam.</p>
+      <ol>
+        <li>Make a small loop (the rabbit hole).</li>
+        <li>The rabbit comes UP out of the hole.</li>
+        <li>Around the tree (the standing line).</li>
+        <li>Back DOWN the hole. Pull tight.</li>
+      </ol>
+      <span class="cue">"Rabbit up. Around the tree. Down the hole."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=L-SWGGN3nsM" target="_blank" rel="noopener">▶ Knot tutorial</a>
+    </div>
+    <div class="knot-card">
+      <h4>3. Cleat Hitch</h4>
+      <p class="knot-when">When? To tie a boat to a dock cleat. The most-used knot in sailing.</p>
+      <ol>
+        <li>One full wrap around the BASE of the cleat.</li>
+        <li>Figure-8 over the horns of the cleat.</li>
+        <li>Flip the last cross UNDER to lock it.</li>
+        <li>Tug to snug.</li>
+      </ol>
+      <span class="cue">"Wrap. Figure 8. Lock."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=L-SWGGN3nsM" target="_blank" rel="noopener">▶ Knot tutorial</a>
+    </div>
+    <div class="knot-card">
+      <h4>4. Square Knot (Reef Knot)</h4>
+      <p class="knot-when">When? To tie TWO ropes of the same size together — like rolling up a sail.</p>
+      <ol>
+        <li>Right over left, twist.</li>
+        <li>Left over right, twist.</li>
+        <li>Pull both ends tight.</li>
+      </ol>
+      <span class="cue">"Right over left. Left over right."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=L-SWGGN3nsM" target="_blank" rel="noopener">▶ Knot tutorial</a>
+    </div>
+    <div class="knot-card">
+      <h4>5. Two Half Hitches</h4>
+      <p class="knot-when">When? To tie a rope to a ring, a post, or a tree on shore. Quick and secure.</p>
+      <ol>
+        <li>Wrap the rope around the object.</li>
+        <li>Make a half hitch around the standing line.</li>
+        <li>Make ANOTHER half hitch right after it.</li>
+        <li>Pull tight.</li>
+      </ol>
+      <span class="cue">"Two hitches. Done."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=L-SWGGN3nsM" target="_blank" rel="noopener">▶ Knot tutorial</a>
+    </div>
+  </div>
+
+  <!-- POINTS OF SAIL -->
+  <h2 style="margin-top:2.5rem; margin-bottom:0.8rem">Points of Sail · The Wind Clock</h2>
+  <p style="color:var(--ink-soft); margin-bottom:1rem">A sailboat can't go DIRECTLY into the wind. It can go pretty much everywhere else. The diagram below is "the wind clock" — where you can go, depending on which way the wind is coming from.</p>
+
+  <div class="pos-clock">
+    <svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" aria-label="Points of sail diagram">
+      <!-- Wind arrow at top -->
+      <defs>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+          <path d="M0,0 L9,3 L0,6 Z" fill="#c73e3a"/>
+        </marker>
+      </defs>
+      <line x1="240" y1="10" x2="240" y2="60" stroke="#c73e3a" stroke-width="3" marker-end="url(#arrow)"/>
+      <text x="240" y="6" text-anchor="middle" font-family="'Plus Jakarta Sans'" font-size="14" font-weight="800" fill="#c73e3a">WIND</text>
+
+      <!-- Outer circle -->
+      <circle cx="240" cy="260" r="180" fill="#f8f4ea" stroke="#1e3a5f" stroke-width="2"/>
+
+      <!-- No-go zone (red wedge at top) -->
+      <path d="M 240 260 L 175 105 A 180 180 0 0 1 305 105 Z" fill="#c73e3a" opacity="0.25"/>
+      <text x="240" y="135" text-anchor="middle" font-family="'Fraunces'" font-style="italic" font-size="14" font-weight="700" fill="#9c2a26">NO-GO ZONE</text>
+      <text x="240" y="155" text-anchor="middle" font-family="'Plus Jakarta Sans'" font-size="11" fill="#9c2a26">(can't sail directly into wind)</text>
+
+      <!-- Boat positions around the clock -->
+      <!-- Close-hauled (upwind) - 2 boats -->
+      <g transform="translate(150 155) rotate(-45)"><polygon points="0,-15 8,8 -8,8" fill="#1e3a5f"/><line x1="0" y1="-15" x2="0" y2="-30" stroke="#1e3a5f" stroke-width="2"/><polygon points="0,-30 8,-12 0,-12" fill="#fbfaf2" stroke="#1e3a5f" stroke-width="1"/></g>
+      <text x="100" y="180" text-anchor="middle" font-family="'Plus Jakarta Sans'" font-size="11" font-weight="700" fill="#1e3a5f">CLOSE-</text>
+      <text x="100" y="194" text-anchor="middle" font-family="'Plus Jakarta Sans'" font-size="11" font-weight="700" fill="#1e3a5f">HAULED</text>
+
+      <g transform="translate(330 155) rotate(45)"><polygon points="0,-15 8,8 -8,8" fill="#1e3a5f"/><line x1="0" y1="-15" x2="0" y2="-30" stroke="#1e3a5f" stroke-width="2"/><polygon points="0,-30 -8,-12 0,-12" fill="#fbfaf2" stroke="#1e3a5f" stroke-width="1"/></g>
+      <text x="380" y="180" text-anchor="middle" font-family="'Plus Jakarta Sans'" font-size="11" font-weight="700" fill="#1e3a5f">CLOSE-</text>
+      <text x="380" y="194" text-anchor="middle" font-family="'Plus Jakarta Sans'" font-size="11" font-weight="700" fill="#1e3a5f">HAULED</text>
+
+      <!-- Beam reach (perpendicular) - 2 boats -->
+      <g transform="translate(70 260) rotate(-90)"><polygon points="0,-15 8,8 -8,8" fill="#1e3a5f"/><line x1="0" y1="-15" x2="0" y2="-30" stroke="#1e3a5f" stroke-width="2"/><polygon points="0,-30 14,-12 0,-12" fill="#fbfaf2" stroke="#1e3a5f" stroke-width="1"/></g>
+      <text x="50" y="265" text-anchor="middle" font-family="'Plus Jakarta Sans'" font-size="11" font-weight="700" fill="#1e3a5f">BEAM</text>
+      <text x="50" y="279" text-anchor="middle" font-family="'Plus Jakarta Sans'" font-size="11" font-weight="700" fill="#1e3a5f">REACH</text>
+
+      <g transform="translate(410 260) rotate(90)"><polygon points="0,-15 8,8 -8,8" fill="#1e3a5f"/><line x1="0" y1="-15" x2="0" y2="-30" stroke="#1e3a5f" stroke-width="2"/><polygon points="0,-30 -14,-12 0,-12" fill="#fbfaf2" stroke="#1e3a5f" stroke-width="1"/></g>
+      <text x="430" y="265" text-anchor="middle" font-family="'Plus Jakarta Sans'" font-size="11" font-weight="700" fill="#1e3a5f">BEAM</text>
+      <text x="430" y="279" text-anchor="middle" font-family="'Plus Jakarta Sans'" font-size="11" font-weight="700" fill="#1e3a5f">REACH</text>
+
+      <!-- Broad reach - 2 boats -->
+      <g transform="translate(150 365) rotate(-135)"><polygon points="0,-15 8,8 -8,8" fill="#1e3a5f"/><line x1="0" y1="-15" x2="0" y2="-30" stroke="#1e3a5f" stroke-width="2"/><polygon points="0,-30 14,-10 0,-10" fill="#fbfaf2" stroke="#1e3a5f" stroke-width="1"/></g>
+      <text x="100" y="345" text-anchor="middle" font-family="'Plus Jakarta Sans'" font-size="11" font-weight="700" fill="#1e3a5f">BROAD</text>
+      <text x="100" y="359" text-anchor="middle" font-family="'Plus Jakarta Sans'" font-size="11" font-weight="700" fill="#1e3a5f">REACH</text>
+
+      <g transform="translate(330 365) rotate(135)"><polygon points="0,-15 8,8 -8,8" fill="#1e3a5f"/><line x1="0" y1="-15" x2="0" y2="-30" stroke="#1e3a5f" stroke-width="2"/><polygon points="0,-30 -14,-10 0,-10" fill="#fbfaf2" stroke="#1e3a5f" stroke-width="1"/></g>
+      <text x="380" y="345" text-anchor="middle" font-family="'Plus Jakarta Sans'" font-size="11" font-weight="700" fill="#1e3a5f">BROAD</text>
+      <text x="380" y="359" text-anchor="middle" font-family="'Plus Jakarta Sans'" font-size="11" font-weight="700" fill="#1e3a5f">REACH</text>
+
+      <!-- Run (downwind) -->
+      <g transform="translate(240 425) rotate(180)"><polygon points="0,-15 8,8 -8,8" fill="#1e3a5f"/><line x1="0" y1="-15" x2="0" y2="-30" stroke="#1e3a5f" stroke-width="2"/><line x1="-14" y1="-25" x2="14" y2="-25" stroke="#1e3a5f" stroke-width="2"/><polygon points="-14,-25 14,-25 0,-12" fill="#fbfaf2" stroke="#1e3a5f" stroke-width="1"/></g>
+      <text x="240" y="465" text-anchor="middle" font-family="'Plus Jakarta Sans'" font-size="12" font-weight="800" fill="#1e3a5f">RUN (downwind)</text>
+
+      <!-- Center "BOAT" text -->
+      <circle cx="240" cy="260" r="35" fill="#d4a857" stroke="#1e3a5f" stroke-width="2"/>
+      <text x="240" y="258" text-anchor="middle" font-family="'Fraunces'" font-size="12" font-weight="700" fill="#15263b">YOUR</text>
+      <text x="240" y="272" text-anchor="middle" font-family="'Fraunces'" font-size="12" font-weight="700" fill="#15263b">BOAT</text>
+    </svg>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon" style="background:linear-gradient(135deg,#c73e3a,#9c2a26)">🚫</div>
+      <h3>No-Go Zone</h3>
+      <p class="summary">The 45° wedge straight INTO the wind. The boat can't sail here. Sails just flap. To get upwind, you zig-zag around this zone.</p>
+      <span class="cue">"No sailing straight at the wind."</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">⬆️</div>
+      <h3>Close-Hauled</h3>
+      <p class="summary">The closest you can sail TOWARD the wind. Sails pulled all the way in. The boat heels (leans) — that's normal.</p>
+      <span class="cue">"Pull the sail tight."</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">➡️</div>
+      <h3>Beam Reach</h3>
+      <p class="summary">Wind hits the SIDE of the boat. Sails halfway out. The fastest and most fun point of sail.</p>
+      <span class="cue">"Wind on my side. Fast!"</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">↘️</div>
+      <h3>Broad Reach</h3>
+      <p class="summary">Wind comes from BEHIND and the side. Sails out wide. Smooth and easy.</p>
+      <span class="cue">"Sails wide. Comfy."</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">⬇️</div>
+      <h3>Run (Downwind)</h3>
+      <p class="summary">Wind comes straight from BEHIND. Sails out as far as they go. Watch out for an accidental jibe!</p>
+      <span class="cue">"Wind at my back. Boom out wide."</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧭</div>
+      <h3>How to find the wind</h3>
+      <p class="summary">Look at the flag. Look at the ripples on the water. Wet your finger and hold it up. The cold side = wind side. There's a little wind-pointer on top of the mast called a Windex.</p>
+      <span class="cue">"Where is the wind from?"</span>
+    </div>
+  </div>
+
+  <!-- TACKING & JIBING -->
+  <h2 style="margin-top:2.5rem; margin-bottom:0.8rem">Tacking &amp; Jibing</h2>
+  <p style="color:var(--ink-soft); margin-bottom:1.2rem">These are the two ways to TURN the boat through the wind.</p>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">↪️</div>
+      <h3>Tacking (turn BOW through wind)</h3>
+      <p class="summary"><strong>When? Going UPWIND.</strong> The bow (front) crosses through the wind. Sails switch sides. Less dramatic. Safer.</p>
+      <ul style="margin-left:1.2rem; margin-top:0.5rem; font-size:0.92rem; color:var(--ink-soft)">
+        <li>Call out: "Ready about?"</li>
+        <li>Crew says: "Ready!"</li>
+        <li>Skipper says: "Helm's a-lee!" and pushes the tiller TOWARD the sail.</li>
+        <li>Duck under the boom.</li>
+        <li>Switch sides of the boat.</li>
+        <li>Trim sails on the new side.</li>
+      </ul>
+      <span class="cue">"Ready about. Helm's a-lee."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Tacking demo</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">↩️</div>
+      <h3>Jibing (turn STERN through wind)</h3>
+      <p class="summary"><strong>When? Going DOWNWIND.</strong> The stern (back) crosses through the wind. The boom SWINGS HARD across the boat. More dramatic — always be ready.</p>
+      <ul style="margin-left:1.2rem; margin-top:0.5rem; font-size:0.92rem; color:var(--ink-soft)">
+        <li>Call out: "Ready to jibe?"</li>
+        <li>Crew says: "Ready!"</li>
+        <li>Skipper says: "Jibe ho!" and pulls the tiller AWAY from the sail.</li>
+        <li>Watch the boom — DUCK as it swings.</li>
+        <li>Trim sails on the new side.</li>
+      </ul>
+      <span class="cue">"Ready to jibe. Jibe ho. DUCK!"</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Jibing demo</a>
+    </div>
+  </div>
+
+  <!-- CAPSIZE -->
+  <h2 style="margin-top:2.5rem; margin-bottom:0.8rem">Capsize Recovery · The 4 Steps</h2>
+  <p style="color:var(--ink-soft); margin-bottom:1.2rem">Capsize is normal. Every sailor does it. The trick is knowing exactly what to do. Practice it once on land, once at the dock — then it's just steps. <strong>Stay with the boat. Stay calm. Get the boat up. Get back in.</strong></p>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">1️⃣</div>
+      <h3>Stay with the boat</h3>
+      <p class="summary">First, check yourself. Then check your crew. Thumbs up if okay. <strong>Never swim for shore.</strong> The boat floats. You stay together.</p>
+      <span class="cue">"Stay with the boat."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=Td_a0K6y6Vg" target="_blank" rel="noopener">▶ Capsize recovery</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">2️⃣</div>
+      <h3>Swim around to the centerboard</h3>
+      <p class="summary">Swim to the side of the boat where the centerboard (or daggerboard) is sticking up. Grab it.</p>
+      <span class="cue">"Find the board."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=Td_a0K6y6Vg" target="_blank" rel="noopener">▶ Capsize recovery</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">3️⃣</div>
+      <h3>Climb on the board, lean back</h3>
+      <p class="summary">Use the board like a lever. Your weight pulls the mast up out of the water. The boat slowly comes upright.</p>
+      <span class="cue">"Stand on the board. Lean back."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=Td_a0K6y6Vg" target="_blank" rel="noopener">▶ Capsize recovery</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">4️⃣</div>
+      <h3>Climb back in</h3>
+      <p class="summary">As the boat rights, swing yourself over the side and into the cockpit. Grab the tiller. Sail away. You did it!</p>
+      <span class="cue">"In the boat. Sailing again."</span>
+      <a class="video-link" href="https://www.youtube.com/watch?v=Td_a0K6y6Vg" target="_blank" rel="noopener">▶ Capsize recovery</a>
+    </div>
+  </div>
+
+  <h3 style="margin: 2rem 0 0.7rem">The Five Steps of Every Sail</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">1️⃣</div>
+      <h3>Rig Up</h3>
+      <p class="summary">On land or at the dock. Mast in. Boom on. Sail up. Lines all clear and not tangled.</p>
+      <span class="cue">"Build the boat."</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">2️⃣</div>
+      <h3>Check</h3>
+      <p class="summary">PFD zipped? Drain plug IN? Bailers in? Lines run free? Sail tied on? Coach has eyes on you?</p>
+      <span class="cue">"Check before launch."</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">3️⃣</div>
+      <h3>Launch</h3>
+      <p class="summary">Roll the dolly to the water. Float the boat. Bring the dolly back to the rack. Climb in.</p>
+      <span class="cue">"Dolly first. Then sail."</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">4️⃣</div>
+      <h3>Sail</h3>
+      <p class="summary">The actual sailing! Watch the wind. Trim the sail. Steer. Have fun.</p>
+      <span class="cue">"This is the best part."</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">5️⃣</div>
+      <h3>Pack Up</h3>
+      <p class="summary">Boat back on dolly. Sails down and folded. Lines coiled. Everything where it belongs. Boats are friends — take care of them.</p>
+      <span class="cue">"Boat to bed."</span>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON PLANS -->
+<section class="panel" id="program">
+  <div class="section-intro">
+    The structure stays the same so you can predict what's coming. The content inside the structure changes so it never gets boring. Four lesson formats roll in over the year — starting with <strong>land only</strong> for the first 6 weeks. Each scales to a 60-min lesson with Coach or a 30-min practice with Daddy. BYC Junior Sailing runs in the summer — the rest of the year, the land formats keep you sharp.
+  </div>
+
+  <h2 style="margin-bottom:0.4rem">Why formats, not single-skill weeks</h2>
+  <p style="color:var(--ink-soft); margin-bottom: 1.5rem; font-size:1.02rem">Sailing has SO many parts. Boat parts. Knots. Wind directions. Maneuvers. If we tried to learn one thing per week, you'd forget the first by the time we got to the fifth. Instead, every practice follows the same shape: warm up → boat check → new skill → practice → game → pack up. The shape is the constant. What goes inside each block is what evolves. Every part you learn this week shows up next week in a different combination — it never disappears.</p>
+  <p style="color:var(--ink-soft); margin-bottom: 1.5rem; font-size:1.02rem">Built-in transitions (PFD check, water break, knot drill on the dock) are <strong>part of the practice</strong>, not interruptions. They reset attention between blocks. Plan for them.</p>
+
+  <h2 style="margin-top:2rem; margin-bottom:0.7rem">The Four Formats</h2>
+  <p style="color:var(--ink-soft);margin-bottom:1.2rem">One format starts. A second is added at week 7. A third at week 27. A fourth at week 40. After each addition, formats <em>rotate</em> — never converge.</p>
+
+  <!-- FORMAT A -->
+  <div class="format-card fmt-A">
+    <div class="format-header">
+      <h3>"Look at this. Let's name it."</h3>
+      <span class="format-pill">FORMAT A · LAND DISCOVERY</span>
+    </div>
+    <p style="margin-bottom:0.7rem"><em>Weeks 1–6 (only format used) · Then in rotation through week 52</em></p>
+    <p>Foundation building. <strong>No water yet.</strong> The first six weeks happen entirely on land — at home, in the yard, in the boat shed. Touch every part of the boat. Tie knots. Push the dolly. Watch the wind in the trees. By the time you launch, the boat will feel like an old friend.</p>
+
+    <div class="format-versions">
+      <div class="version-block">
+        <h4>With Coach <span class="duration">60 min</span></h4>
+        <ul class="block-list">
+          <li><span class="blk-time">8 min</span><div><span class="blk-name">Warm Up</span><span class="blk-desc">Body wake-up + 2 moves from the warm-up menu (e.g., boat walk + knot drill).</span><span class="blk-cue">"Wake up the body."</span></div></li>
+          <li><span class="blk-time">8 min</span><div><span class="blk-name">Boat Touch</span><span class="blk-desc">Walk around the boat. Touch every part. Name it out loud. Bow, stern, mast, boom...</span><span class="blk-cue">"Touch it. Name it."</span></div></li>
+          <li><span class="blk-time">10 min</span><div><span class="blk-name">New Skill Preview</span><span class="blk-desc">Watched the video at home? Looked at the picture? Now Coach names it, demos it, you try slowly.</span><span class="blk-cue">"Watch. Then try."</span></div></li>
+          <li><span class="blk-time">10 min</span><div><span class="blk-name">Practice with the New Skill</span><span class="blk-desc">Put it into a drill or activity. Rigging step. Knot speed. Wind detective.</span><span class="blk-cue">"Now use it."</span></div></li>
+          <li><span class="blk-time">10 min</span><div><span class="blk-name">Drill</span><span class="blk-desc">Focused repetition. Coach times you tying a bowline. You build muscle memory.</span><span class="blk-cue">"Reps build it."</span></div></li>
+          <li><span class="blk-time">8 min</span><div><span class="blk-name">Favorite Game</span><span class="blk-desc">End on a high. Pick from the games list.</span><span class="blk-cue">"End on a high."</span></div></li>
+          <li><span class="blk-time">5 min</span><div><span class="blk-name">Pack Up</span><span class="blk-desc">Tools away, water, exit ritual (high-five, "thank you").</span><span class="blk-cue">"Pack up. Water. Thank you."</span></div></li>
+        </ul>
+      </div>
+      <div class="version-block">
+        <h4>With Daddy <span class="duration">30 min</span></h4>
+        <ul class="block-list">
+          <li><span class="blk-time">5 min</span><div><span class="blk-name">Warm Up</span><span class="blk-desc">1 move from the menu.</span><span class="blk-cue">"Wake up the body."</span></div></li>
+          <li><span class="blk-time">6 min</span><div><span class="blk-name">Boat Touch</span><span class="blk-desc">Touch and name 5 parts. Quick.</span><span class="blk-cue">"Touch it. Name it."</span></div></li>
+          <li><span class="blk-time">7 min</span><div><span class="blk-name">Skill</span><span class="blk-desc">Revisit or preview. Quick.</span><span class="blk-cue">"Watch. Then try."</span></div></li>
+          <li><span class="blk-time">7 min</span><div><span class="blk-name">Drill or Game</span><span class="blk-desc">Knot race, parts hunt, or wind check.</span><span class="blk-cue">"Now use it."</span></div></li>
+          <li><span class="blk-time">5 min</span><div><span class="blk-name">Pack Up</span><span class="blk-desc">Tools, water, gear. Same exit ritual.</span><span class="blk-cue">"Pack up. Water. Thank you."</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMAT B -->
+  <div class="format-card fmt-B">
+    <div class="format-header">
+      <h3>"Boat in the water. I'm sailing."</h3>
+      <span class="format-pill">FORMAT B · DOCK &amp; SAIL</span>
+    </div>
+    <p style="margin-bottom:0.7rem"><em>Introduced Week 7 · Alternates with A through week 26</em></p>
+    <p>Now the boat goes in the water. Rig it. Push it down the ramp. Climb in. Sail away from the dock. Sail back. Most of the work is still on land — rigging, checking — but now the reward is a real sail. Coach is in the safety boat. Daddy might be on shore. You're the sailor.</p>
+
+    <div class="format-versions">
+      <div class="version-block">
+        <h4>With Coach <span class="duration">60 min</span></h4>
+        <ul class="block-list">
+          <li><span class="blk-time">8 min</span><div><span class="blk-name">Warm Up</span><span class="blk-desc">2 menu moves. Add a knot speed drill + a wind check on the dock.</span><span class="blk-cue">"Wake up the body."</span></div></li>
+          <li><span class="blk-time">12 min</span><div><span class="blk-name">Rig Up</span><span class="blk-desc">Build the boat from scratch with Coach. Every step named. PFD on first.</span><span class="blk-cue">"Build the boat."</span></div></li>
+          <li><span class="blk-time">5 min</span><div><span class="blk-name">Check</span><span class="blk-desc">PFD zipped? Drain plug in? Lines clear? Coach signs off.</span><span class="blk-cue">"Check before launch."</span></div></li>
+          <li><span class="blk-time">20 min</span><div><span class="blk-name">Sail</span><span class="blk-desc">Launch. Sail one direction, then back. Coach in the safety boat nearby.</span><span class="blk-cue">"This is the best part."</span></div></li>
+          <li><span class="blk-time">10 min</span><div><span class="blk-name">Pack Up</span><span class="blk-desc">Pull boat up. De-rig. Sails away. Lines coiled. Boat to bed.</span><span class="blk-cue">"Boat to bed."</span></div></li>
+          <li><span class="blk-time">5 min</span><div><span class="blk-name">Exit Ritual</span><span class="blk-desc">High five. "Good sail." "Thank you, Coach."</span><span class="blk-cue">"Pack up. Water. Thank you."</span></div></li>
+        </ul>
+      </div>
+      <div class="version-block">
+        <h4>With Daddy <span class="duration">30 min</span></h4>
+        <ul class="block-list">
+          <li><span class="blk-time">5 min</span><div><span class="blk-name">Warm Up</span><span class="blk-desc">1–2 menu moves + a knot.</span><span class="blk-cue">"Wake up the body."</span></div></li>
+          <li><span class="blk-time">10 min</span><div><span class="blk-name">Rig Practice</span><span class="blk-desc">Rig the boat together on the dolly. Practice the steps. Not launching today.</span><span class="blk-cue">"Build the boat."</span></div></li>
+          <li><span class="blk-time">10 min</span><div><span class="blk-name">De-Rig</span><span class="blk-desc">Take it back apart. Same steps, in reverse. Sails folded, lines coiled.</span><span class="blk-cue">"Boat to bed."</span></div></li>
+          <li><span class="blk-time">5 min</span><div><span class="blk-name">Pack Up</span><span class="blk-desc">Tools, water, gear.</span><span class="blk-cue">"Pack up. Water. Thank you."</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMAT C -->
+  <div class="format-card fmt-C">
+    <div class="format-header">
+      <h3>"I can turn the boat. I can capsize and get back up."</h3>
+      <span class="format-pill">FORMAT C · OPEN WATER</span>
+    </div>
+    <p style="margin-bottom:0.7rem"><em>Introduced Week 27 · Rotates with A and B through week 39</em></p>
+    <p>Real sailing skills. Tacking. Jibing. Sailing on all the points of sail. Capsize recovery. Sailing further from the dock. Coach gives you specific challenges. You feel the wind. You make the boat go where you want.</p>
+
+    <div class="format-versions">
+      <div class="version-block">
+        <h4>With Coach <span class="duration">60 min</span></h4>
+        <ul class="block-list">
+          <li><span class="blk-time">8 min</span><div><span class="blk-name">Warm Up</span><span class="blk-desc">Menu moves + a few shadow tacks (no boat) and a knot drill.</span><span class="blk-cue">"Wake up the body."</span></div></li>
+          <li><span class="blk-time">8 min</span><div><span class="blk-name">Rig + Brief</span><span class="blk-desc">Rig the boat. Coach previews today's challenge: "Today, 5 tacks in a row." Walk through it on the dock.</span><span class="blk-cue">"See it. Then sail it."</span></div></li>
+          <li><span class="blk-time">15 min</span><div><span class="blk-name">Skill Drill</span><span class="blk-desc">Specific drill — tack box (sail a square), capsize practice, points of sail.</span><span class="blk-cue">"One piece at a time."</span></div></li>
+          <li><span class="blk-time">15 min</span><div><span class="blk-name">Open Sail</span><span class="blk-desc">Apply the skill in a real sail. Coach calls course changes. You execute.</span><span class="blk-cue">"Real sailing."</span></div></li>
+          <li><span class="blk-time">8 min</span><div><span class="blk-name">Champion Moment</span><span class="blk-desc">End with a favorite — a fast reach, a clean tack, a perfect docking.</span><span class="blk-cue">"End on a win."</span></div></li>
+          <li><span class="blk-time">6 min</span><div><span class="blk-name">Pack Up</span><span class="blk-desc">De-rig. Boat to bed.</span><span class="blk-cue">"Boat to bed."</span></div></li>
+        </ul>
+      </div>
+      <div class="version-block">
+        <h4>With Daddy <span class="duration">30 min</span></h4>
+        <ul class="block-list">
+          <li><span class="blk-time">5 min</span><div><span class="blk-name">Warm Up</span><span class="blk-desc">1–2 menu moves + a knot.</span><span class="blk-cue">"Wake up the body."</span></div></li>
+          <li><span class="blk-time">10 min</span><div><span class="blk-name">Skill Review</span><span class="blk-desc">Walk through today's skill on land. Shadow tacks. Knot drill. Wind check.</span><span class="blk-cue">"One piece at a time."</span></div></li>
+          <li><span class="blk-time">10 min</span><div><span class="blk-name">Watch &amp; Talk</span><span class="blk-desc">Watch a clip of yourself from Coach's lesson. Name one thing that went well.</span><span class="blk-cue">"Real sailing."</span></div></li>
+          <li><span class="blk-time">5 min</span><div><span class="blk-name">Pack Up</span><span class="blk-desc">Same exit ritual.</span><span class="blk-cue">"Pack up. Water. Thank you."</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMAT D -->
+  <div class="format-card fmt-D">
+    <div class="format-header">
+      <h3>"I am a sailor. This is my wind."</h3>
+      <span class="format-pill">FORMAT D · SAILOR</span>
+    </div>
+    <p style="margin-bottom:0.7rem"><em>Introduced Week 40 · Rotates with A, B, and C through week 52</em></p>
+    <p>Ownership and reflection. You choose your warm-up moves. You pick one skill you want to refine. You sail a course you and Coach set. And at the end, you watch a short clip or name one win and one challenge — the metacognitive frame that real sailors build.</p>
+
+    <div class="format-versions">
+      <div class="version-block">
+        <h4>With Coach <span class="duration">60 min</span></h4>
+        <ul class="block-list">
+          <li><span class="blk-time">8 min</span><div><span class="blk-name">Warm Up — Your Choice</span><span class="blk-desc">You pick 2 moves from the menu. Call them out.</span><span class="blk-cue">"I pick today."</span></div></li>
+          <li><span class="blk-time">12 min</span><div><span class="blk-name">Technical Tune-Up</span><span class="blk-desc">"What do you want to work on today?" Tacking? Boat balance? Capsize? You choose.</span><span class="blk-cue">"Make my best better."</span></div></li>
+          <li><span class="blk-time">12 min</span><div><span class="blk-name">Tactical Challenge</span><span class="blk-desc">A sail with one specific rule — "every tack under 5 seconds" or "sail the whole reach without touching the tiller hard."</span><span class="blk-cue">"One rule. One sail."</span></div></li>
+          <li><span class="blk-time">15 min</span><div><span class="blk-name">Course Sail</span><span class="blk-desc">A short course around two marks. Maybe a fun race. Real sailing decisions.</span><span class="blk-cue">"Sail it real."</span></div></li>
+          <li><span class="blk-time">8 min</span><div><span class="blk-name">Reflect</span><span class="blk-desc">Watch a 30-second clip Coach filmed. Name one win. Name one challenge for next time.</span><span class="blk-cue">"What did I learn?"</span></div></li>
+          <li><span class="blk-time">5 min</span><div><span class="blk-name">Pack Up</span><span class="blk-desc">Same exit ritual.</span><span class="blk-cue">"Pack up. Water. Thank you."</span></div></li>
+        </ul>
+      </div>
+      <div class="version-block">
+        <h4>With Daddy <span class="duration">30 min</span></h4>
+        <ul class="block-list">
+          <li><span class="blk-time">5 min</span><div><span class="blk-name">Warm Up — Choice</span><span class="blk-desc">You pick your moves.</span><span class="blk-cue">"I pick today."</span></div></li>
+          <li><span class="blk-time">10 min</span><div><span class="blk-name">Tune-Up</span><span class="blk-desc">One skill you want to work on (on land or at the dock).</span><span class="blk-cue">"Make my best better."</span></div></li>
+          <li><span class="blk-time">10 min</span><div><span class="blk-name">Watch &amp; Plan</span><span class="blk-desc">Watch your clip from Coach. Plan one thing to try next time.</span><span class="blk-cue">"What did I learn?"</span></div></li>
+          <li><span class="blk-time">5 min</span><div><span class="blk-name">Pack Up</span><span class="blk-desc">Same exit ritual.</span><span class="blk-cue">"Pack up. Water. Thank you."</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- WARM UP MENU -->
+  <h2 style="margin-top:2.5rem; margin-bottom:0.6rem">The Warm-Up Menu</h2>
+  <p style="color:var(--ink-soft); margin-bottom:1.2rem">These are the foundation moves. They never go away. They live in the warm-up of every format, every session — picking 1–3 each time, rotating through. New foundation moves get added; old ones fade and return.</p>
+
+  <div class="warmup-grid">
+    <div class="warmup-item"><h4>⛵ Boat Walk</h4><p>Walk around the boat. Touch every part. Name it out loud. Bow, stern, mast, boom, daggerboard...</p><span class="cue">"Touch it. Name it."</span><a class="wk-vid" href="https://www.youtube.com/watch?v=yXcxzHwBvXI" target="_blank" rel="noopener">▶ Opti parts walkthrough</a></div>
+    <div class="warmup-item"><h4>🤸 Body Wake-Up</h4><p>Jumping jacks, butt kicks, arm circles, side shuffle. 30 seconds each. Sailing uses everything.</p><span class="cue">"Wake the body."</span><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Sailing safety</a></div>
+    <div class="warmup-item"><h4>🪢 Knot Speed Drill</h4><p>One knot at a time. How fast can you tie a bowline? Time yourself. Beat yesterday.</p><span class="cue">"Faster. Cleaner."</span><a class="wk-vid" href="https://www.youtube.com/watch?v=L-SWGGN3nsM" target="_blank" rel="noopener">▶ Knot tutorial</a></div>
+    <div class="warmup-item"><h4>🌬️ Wind Check</h4><p>Look at the flag. Look at the trees. Look at the water. Where is the wind from? Point.</p><span class="cue">"Where's the wind?"</span><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Reading the wind</a></div>
+    <div class="warmup-item"><h4>🦺 PFD Check</h4><p>Put it on. Buckle it. Pull on the shoulders — does it stay put? Adjust if needed.</p><span class="cue">"PFD on. Snug."</span><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Sailing safety</a></div>
+    <div class="warmup-item"><h4>🪞 Shadow Tacks</h4><p>No boat. Hold a broomstick like a tiller. Practice the tiller move and head duck. Slow then fast.</p><span class="cue">"Tiller across. Duck."</span><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Tacking demo</a></div>
+    <div class="warmup-item"><h4>📜 Sail Read</h4><p>Look at a photo of a boat sailing. Where is the wind coming from? What point of sail is it on?</p><span class="cue">"Read the sail."</span><a class="wk-vid" href="https://www.youtube.com/watch?v=zPoNHb1l7ic" target="_blank" rel="noopener">▶ C420 rigging</a></div>
+    <div class="warmup-item"><h4>🛠️ Rigging Step</h4><p>One rigging step from the start of the process. Today: attach the boom to the gooseneck. Just that.</p><span class="cue">"One step at a time."</span><a class="wk-vid" href="https://www.youtube.com/watch?v=ZWoISi6ZmXY" target="_blank" rel="noopener">▶ Opti rigging</a></div>
+    <div class="warmup-item"><h4>🚶 Dock Walk</h4><p>Walk the dock. Slowly. No running. Practice cleat hitches on the dock cleats. Real practice.</p><span class="cue">"Walking feet."</span><a class="wk-vid" href="https://www.youtube.com/watch?v=L-SWGGN3nsM" target="_blank" rel="noopener">▶ Cleat hitch</a></div>
+    <div class="warmup-item"><h4>🧭 Port &amp; Starboard</h4><p>Stand in the boat (or on dry land). Point port. Point starboard. Switch quickly. No mistakes.</p><span class="cue">"Port left. Starboard right."</span><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Sailing terms</a></div>
+  </div>
+
+  <!-- THE 52-WEEK PROGRAM -->
+  <h2 style="margin-top:2.5rem; margin-bottom:0.6rem">The 52-Week Plan</h2>
+  <p style="color:var(--ink-soft); margin-bottom:1rem">A year of sailing. The format rotates. The skills build. Each week has a focus and a video. Skip ahead if a piece clicks fast. Repeat any week as needed. <strong>BYC Junior Sailing happens in summer</strong> — phases 2–4 are designed around that. The off-season is for knots, dry-rigging, and watching the wind in your own backyard.</p>
+
+  <div class="phase-header">
+    <h3>Phase 1 · Weeks 1–6 · Learn the Boat (Land Only)</h3>
+    <p>Format A only. No water yet. Every part, every knot, every wind direction — on land.</p>
+  </div>
+  <div class="week-grid">
+    <div class="week-card fmt-A"><span class="wk-num">Week 1<span class="fmt-pill A">A</span></span><h4>The Opti — Parts You Can See</h4><p>Touch each part above the deck: hull, mast, boom, sail, tiller. Say them out loud.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=yXcxzHwBvXI" target="_blank" rel="noopener">▶ Opti parts walkthrough</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 2<span class="fmt-pill A">A</span></span><h4>The Opti — Hidden Parts</h4><p>Daggerboard, rudder, hiking strap, painter, bailer. The pieces you don't see at first.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=ZWoISi6ZmXY" target="_blank" rel="noopener">▶ Opti rigging</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 3<span class="fmt-pill A">A</span></span><h4>The C420 — Parts You Can See</h4><p>Mainsail, jib, mast, boom, tiller, hull. What's the SAME as the Opti? What's NEW?</p><a class="wk-vid" href="https://www.youtube.com/watch?v=zPoNHb1l7ic" target="_blank" rel="noopener">▶ C420 rigging</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 4<span class="fmt-pill A">A</span></span><h4>Two Knots</h4><p>Figure 8. Bowline. Practice each one until you can do them with your eyes closed.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=L-SWGGN3nsM" target="_blank" rel="noopener">▶ Knot tutorial</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 5<span class="fmt-pill A">A</span></span><h4>Three More Knots</h4><p>Cleat hitch. Square knot. Two half hitches. Now you have all five sailor's knots.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=L-SWGGN3nsM" target="_blank" rel="noopener">▶ Knot tutorial</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 6<span class="fmt-pill A">A</span></span><h4>The Wind &amp; The Clock</h4><p>Where is the wind from? Point. The points of sail — the wind clock. No-go zone.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Points of sail</a></div>
+  </div>
+
+  <div class="phase-header">
+    <h3>Phase 2 · Weeks 7–26 · The First Sails</h3>
+    <p>Formats A &amp; B alternate. Rigging the boat. Sailing away from the dock. The first real sails on the Opti.</p>
+  </div>
+  <div class="week-grid">
+    <div class="week-card fmt-A"><span class="wk-num">Week 7<span class="fmt-pill A">A</span></span><h4>Rig the Opti — Step by Step</h4><p>Whole process on land. Mast in. Boom on. Sail up. Lines run. Daggerboard ready.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=ZWoISi6ZmXY" target="_blank" rel="noopener">▶ Opti rigging</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 8<span class="fmt-pill B">B</span></span><h4>First Push-Off</h4><p>Rig + check + launch. Sail a short reach away from the dock. Coach in safety boat. Back to dock.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ First sail basics</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 9<span class="fmt-pill A">A</span></span><h4>The Sail Shape</h4><p>What does the sail DO? On land — pull the mainsheet, feel the sail tighten. What happens when wind blows on it?</p><a class="wk-vid" href="https://www.youtube.com/watch?v=MuHo93B5pDs" target="_blank" rel="noopener">▶ Opti sail trim</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 10<span class="fmt-pill B">B</span></span><h4>Steering the Tiller</h4><p>Sail close to shore. Practice pushing tiller AWAY from you to turn TOWARD where it's pointing. Confusing at first. Click soon.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Tiller basics</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 11<span class="fmt-pill A">A</span></span><h4>The First Tack — On Land</h4><p>Shadow tack with a broomstick. Step by step. Switch sides. Switch hands. Duck.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Tacking demo</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 12<span class="fmt-pill B">B</span></span><h4>The First Tack — On Water</h4><p>Now do it for real. "Ready about? Ready! Lee ho!" Tiller across. Duck. Switch sides.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Tacking on water</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 13<span class="fmt-pill A">A</span></span><h4>De-Rig Speed</h4><p>How fast can you take the boat down? Time it. Sails folded. Lines coiled. Everything clean.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=ZWoISi6ZmXY" target="_blank" rel="noopener">▶ De-rig steps</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 14<span class="fmt-pill B">B</span></span><h4>Tacking Box</h4><p>Sail a square: tack, tack, tack, tack. Land where you started. Cooperative challenge.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Tack drill</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 15<span class="fmt-pill A">A</span></span><h4>The C420 — On Land</h4><p>Walk around the C420. Skipper vs crew jobs. Mainsail vs jib. Two sails, two roles.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=zPoNHb1l7ic" target="_blank" rel="noopener">▶ C420 rigging</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 16<span class="fmt-pill B">B</span></span><h4>Sail With a Buddy</h4><p>Two Optis side by side. Sail the same course as your friend. No racing. Just together.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Junior sailing</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 17<span class="fmt-pill A">A</span></span><h4>Rig the C420</h4><p>Whole process. Two sails. Shrouds. Forestay. More lines than the Opti.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=zPoNHb1l7ic" target="_blank" rel="noopener">▶ C420 rigging</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 18<span class="fmt-pill B">B</span></span><h4>C420 First Sail</h4><p>Two of you. One as skipper, one as crew. Switch halfway. Find the rhythm.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=zPoNHb1l7ic" target="_blank" rel="noopener">▶ C420 basics</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 19<span class="fmt-pill A">A</span></span><h4>Sail Trim — In and Out</h4><p>On land — when does the sail come in? When does it go out? Wind angle changes everything.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=MuHo93B5pDs" target="_blank" rel="noopener">▶ Sail trim</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 20<span class="fmt-pill B">B</span></span><h4>Reaching Both Ways</h4><p>Sail across the wind on one side. Tack. Sail across the wind on the other side. Feel the symmetry.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Points of sail</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 21<span class="fmt-pill A">A</span></span><h4>Capsize Theory</h4><p>What happens? Why? What do you do? Walk through the 4 steps with Coach. No water yet.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=Td_a0K6y6Vg" target="_blank" rel="noopener">▶ Capsize recovery</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 22<span class="fmt-pill B">B</span></span><h4>Capsize Practice — On Purpose</h4><p>In shallow water. Coach right there. Tip the boat. Stay with the boat. Stand on the board. Up!</p><a class="wk-vid" href="https://www.youtube.com/watch?v=Td_a0K6y6Vg" target="_blank" rel="noopener">▶ Capsize recovery</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 23<span class="fmt-pill A">A</span></span><h4>Knot Review</h4><p>All 5 knots. Timed. Eyes closed for bowline. Make it a game.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=L-SWGGN3nsM" target="_blank" rel="noopener">▶ Knot tutorial</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 24<span class="fmt-pill B">B</span></span><h4>Sailing Upwind</h4><p>Close-hauled. Tighten the sail. Aim for the no-go zone but not into it. Tack when you need to.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Upwind sailing</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 25<span class="fmt-pill A">A</span></span><h4>The Jibe — On Land</h4><p>Different from a tack. The boom swings HARD. Practice the duck and the timing with broomsticks.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Jibing demo</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 26<span class="fmt-pill B">B</span></span><h4>Summer Showdown</h4><p>End of phase. Sail your favorite course. Show off your skills. Celebrate.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Junior sailing</a></div>
+  </div>
+
+  <div class="phase-header">
+    <h3>Phase 3 · Weeks 27–39 · Real Skills</h3>
+    <p>Formats A, B, C rotate. Jibing for real. Sailing on every point. Capsize is normal now.</p>
+  </div>
+  <div class="week-grid">
+    <div class="week-card fmt-C"><span class="wk-num">Week 27<span class="fmt-pill C">C</span></span><h4>First Real Jibe</h4><p>Format C debuts. Sail downwind. Practice the jibe with coach calling the steps. Boom swings — DUCK.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Jibing on water</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 28<span class="fmt-pill A">A</span></span><h4>Boat Maintenance</h4><p>Check the lines. Check the rudder. Check the sail for tears. Sailors take care of their boats.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=yXcxzHwBvXI" target="_blank" rel="noopener">▶ Boat care</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 29<span class="fmt-pill B">B</span></span><h4>Sail Around a Mark</h4><p>Sail TO a mark (a buoy or float). Round it. Sail back. Practice approaching and turning.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Mark rounding</a></div>
+    <div class="week-card fmt-C"><span class="wk-num">Week 30<span class="fmt-pill C">C</span></span><h4>Tack Box for Time</h4><p>5 tacks in a square. How fast can you do it cleanly? Beat your best.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Tack drill</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 31<span class="fmt-pill A">A</span></span><h4>Reading the Water</h4><p>Look at the water. Dark patches = wind. Light patches = no wind. Predict where the wind is going.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Wind reading</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 32<span class="fmt-pill B">B</span></span><h4>Sailing Downwind</h4><p>Boom out. Daggerboard up a bit. Feel the boat go fast and quiet. Watch for accidental jibes.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Downwind sailing</a></div>
+    <div class="week-card fmt-C"><span class="wk-num">Week 33<span class="fmt-pill C">C</span></span><h4>Capsize Repeat</h4><p>Capsize twice in a session. Recovery times. The second one is always cleaner than the first.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=Td_a0K6y6Vg" target="_blank" rel="noopener">▶ Capsize recovery</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 34<span class="fmt-pill A">A</span></span><h4>Right of Way Rules</h4><p>Starboard tack vs port tack. Windward vs leeward. Overtaking. The traffic rules of sailing.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Right of way</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 35<span class="fmt-pill B">B</span></span><h4>Triangle Course</h4><p>Three marks. Reach to mark 1. Reach to mark 2. Run back to start. Then again.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Course sailing</a></div>
+    <div class="week-card fmt-C"><span class="wk-num">Week 36<span class="fmt-pill C">C</span></span><h4>C420 Brothers</h4><p>Sail the C420 together. One as skipper, one as crew. Switch every leg. Talk to each other.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=zPoNHb1l7ic" target="_blank" rel="noopener">▶ C420 sailing</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 37<span class="fmt-pill A">A</span></span><h4>Hiking Out</h4><p>Lean out over the side. Feet under the hiking strap. Counterbalance the wind. Builds boat speed.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Hiking out</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 38<span class="fmt-pill B">B</span></span><h4>Light Wind Day</h4><p>Sometimes the wind is barely there. How do you sail when there's almost no wind? Stay calm. Stay loose.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Light air</a></div>
+    <div class="week-card fmt-C"><span class="wk-num">Week 39<span class="fmt-pill C">C</span></span><h4>Heavy Wind Day</h4><p>Now the wind is BIG. Sail conservatively. Stay close to shore. Practice depowering.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Heavy weather</a></div>
+  </div>
+
+  <div class="phase-header">
+    <h3>Phase 4 · Weeks 40–52 · The Sailor's Year</h3>
+    <p>All four formats rotate. Course racing. Reflection. The full sport.</p>
+  </div>
+  <div class="week-grid">
+    <div class="week-card fmt-D"><span class="wk-num">Week 40<span class="fmt-pill D">D</span></span><h4>I Choose Today</h4><p>Format D debuts. You pick your warm-up, your skill focus, your sailing goal. Reflect at the end.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Junior sailing</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 41<span class="fmt-pill A">A</span></span><h4>Boat Knowledge Test</h4><p>Quiz day. Point to every part. Tie every knot. Name every point of sail. Pass = sailor's badge.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=yXcxzHwBvXI" target="_blank" rel="noopener">▶ Boat parts</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 42<span class="fmt-pill B">B</span></span><h4>Solo Practice</h4><p>Coach watches from the safety boat. You make every decision yourself. First time fully solo.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Solo sailing</a></div>
+    <div class="week-card fmt-C"><span class="wk-num">Week 43<span class="fmt-pill C">C</span></span><h4>Speed Run</h4><p>How fast can you sail? Find your fastest point of sail. Look at the water flowing past.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Boat speed</a></div>
+    <div class="week-card fmt-D"><span class="wk-num">Week 44<span class="fmt-pill D">D</span></span><h4>Tactic: Find the Wind</h4><p>One rule: always sail toward the dark water (where the wind is). Watch and aim.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Wind reading</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 45<span class="fmt-pill A">A</span></span><h4>Sailing Vocabulary</h4><p>Skipper. Crew. Windward. Leeward. Heading up. Bearing away. The vocabulary of sailors.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Sailing terms</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 46<span class="fmt-pill B">B</span></span><h4>Starts &amp; Finishes</h4><p>Approach the start line. Time it. Cross with speed. Same at the finish — touch the line.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Race starts</a></div>
+    <div class="week-card fmt-C"><span class="wk-num">Week 47<span class="fmt-pill C">C</span></span><h4>First Mini-Race</h4><p>Around two marks. Maybe with your brother. Not about winning — about doing it cleanly.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Course racing</a></div>
+    <div class="week-card fmt-D"><span class="wk-num">Week 48<span class="fmt-pill D">D</span></span><h4>Tactic: Clean Tacks Only</h4><p>One rule: every tack must finish at full speed on the new side. No bobbing. No stalling.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Clean tacks</a></div>
+    <div class="week-card fmt-A"><span class="wk-num">Week 49<span class="fmt-pill A">A</span></span><h4>Sailing Anywhere</h4><p>Look at a map of Buzzards Bay. Imagine sailing there. Sailing is a passport — water leads to water.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Sailing places</a></div>
+    <div class="week-card fmt-B"><span class="wk-num">Week 50<span class="fmt-pill B">B</span></span><h4>Tradition Day</h4><p>Do your favorite thing from the whole year. Maybe a particular drill. Maybe just a long sail.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Junior sailing</a></div>
+    <div class="week-card fmt-C"><span class="wk-num">Week 51<span class="fmt-pill C">C</span></span><h4>Brothers' Race</h4><p>You and your brother. Two Optis or one C420 with you both. Just for fun. Cheer each other.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Junior racing</a></div>
+    <div class="week-card fmt-D"><span class="wk-num">Week 52<span class="fmt-pill D">D</span></span><h4>Sailor's Birthday</h4><p>Year-end. Reflect: 3 favorite moments. Set a goal for Year 2. Celebrate.</p><a class="wk-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Junior sailing</a></div>
+  </div>
+</section>
+
+<!-- GAMES -->
+<section class="panel" id="games">
+  <div class="section-intro">
+    Drills make the hands strong. Games make the spirit strong. Mix them in every practice — especially when energy is dipping or things feel hard. Some are great for two players. Others are perfect when both brothers are sailing.
+  </div>
+
+  <div class="card-grid">
+    <div class="card" style="border-color: var(--brass); background: linear-gradient(135deg, #fef7e6, var(--cream-deep));">
+      <div class="card-icon" style="background: linear-gradient(135deg, var(--brass), var(--brass-deep))">🪢</div>
+      <h3>Knot Race <span style="font-size:0.75rem; background:var(--brass); color:var(--navy-deep); padding:0.15rem 0.5rem; border-radius:999px; font-weight:700; vertical-align:middle; margin-left:0.4rem">CLASSIC</span></h3>
+      <p class="summary">Two pieces of rope. Daddy says "Bowline — GO!" First one to tie a proper bowline wins. Switch knots each round: figure 8, cleat hitch, square knot, two half hitches. Loser picks the next knot.</p>
+      <p style="font-size:0.88rem; color:var(--ink-soft); margin-top:0.6rem"><strong>Why it's perfect for the brothers:</strong> built-in regulation breaks between rounds, social and silly, one brother can be the "judge" while the other races Daddy. Five knots = five rounds = a full session in 15 minutes.</p>
+      <span class="cue">"Ready. Set. Tie!"</span>
+      <a class="game-vid" href="https://www.youtube.com/watch?v=L-SWGGN3nsM" target="_blank" rel="noopener">▶ Knot tutorial</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎯</div>
+      <h3>Captain Says</h3>
+      <p class="summary">Like Simon Says, but with sailing commands. "Captain says point to port!" "Captain says ready about!" "Trim the mainsheet!" (no "Captain says" — don't do it!). Last one standing wins.</p>
+      <span class="cue">"Listen for Captain says."</span>
+      <a class="game-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Sailing commands</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔍</div>
+      <h3>Boat Parts Scavenger Hunt</h3>
+      <p class="summary">Daddy reads a list: "Find the gooseneck. Find the hiking strap. Find the bailer." First to touch the right part scores a point. Mix Opti and C420 parts.</p>
+      <span class="cue">"Find it. Touch it. Name it."</span>
+      <a class="game-vid" href="https://www.youtube.com/watch?v=yXcxzHwBvXI" target="_blank" rel="noopener">▶ Opti parts</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌬️</div>
+      <h3>Wind Detective</h3>
+      <p class="summary">Stand outside. Close eyes. Feel the wind on your face. Open eyes — point to where you think it's coming FROM. Check by looking at flags, trees, water. Builds wind intuition.</p>
+      <span class="cue">"Where's the wind from?"</span>
+      <a class="game-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Reading the wind</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">⏱️</div>
+      <h3>Rig-a-Boat Speed Run</h3>
+      <p class="summary">Time yourself rigging the boat from scratch. Last week was 12 minutes? Try for 10. Then 8. Cleanly counts — sloppy rig doesn't count.</p>
+      <span class="cue">"Faster. Cleaner."</span>
+      <a class="game-vid" href="https://www.youtube.com/watch?v=ZWoISi6ZmXY" target="_blank" rel="noopener">▶ Rigging</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🦮</div>
+      <h3>Follow the Leader</h3>
+      <p class="summary">On water. Coach (or Daddy in a kayak) leads. You follow. Wherever they go, you go. Tacks, reaches, runs — match every move.</p>
+      <span class="cue">"Match the leader."</span>
+      <a class="game-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Follow drills</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎈</div>
+      <h3>Buoy Tag</h3>
+      <p class="summary">Sail to a buoy. Touch it with your bow. Sail to the next one. Race against time. Or race against your brother in another boat.</p>
+      <span class="cue">"Tag the mark."</span>
+      <a class="game-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Mark rounding</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🚦</div>
+      <h3>Red Light, Green Light Sailing</h3>
+      <p class="summary">On water. Coach yells "green light!" — you sail. "Red light!" — let out the sheet, stop the boat. "Yellow light!" — slow down. Builds boat-handling.</p>
+      <span class="cue">"Freeze on red."</span>
+      <a class="game-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Boat handling</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🪁</div>
+      <h3>Sail Drag Race</h3>
+      <p class="summary">Two boats. Start side by side. Sail to a mark. First boat there wins — but ONLY counts if you tacked at least once. Speed + tactics.</p>
+      <span class="cue">"Sail fast. Sail smart."</span>
+      <a class="game-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Speed sailing</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔄</div>
+      <h3>Tack Box for Time</h3>
+      <p class="summary">Sail a square: tack, tack, tack, tack. End where you started. How fast can you do it? Race your own time. Beat your record.</p>
+      <span class="cue">"Beat the box."</span>
+      <a class="game-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Tack drill</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🤝</div>
+      <h3>Skipper-Crew Switch</h3>
+      <p class="summary">In the C420. Sail a reach. Coach yells "SWITCH!" Skipper and crew swap jobs without stopping. Builds teamwork and trust.</p>
+      <span class="cue">"Switch on the call."</span>
+      <a class="game-vid" href="https://www.youtube.com/watch?v=zPoNHb1l7ic" target="_blank" rel="noopener">▶ C420 sailing</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">📦</div>
+      <h3>Capsize &amp; Recover Race</h3>
+      <p class="summary">Capsize on purpose. Recover. Sail to a mark. Capsize again. Recover again. Who can do it fastest? Only works in warm water with Coach present.</p>
+      <span class="cue">"Stay calm. Stand on the board."</span>
+      <a class="game-vid" href="https://www.youtube.com/watch?v=Td_a0K6y6Vg" target="_blank" rel="noopener">▶ Capsize recovery</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧭</div>
+      <h3>Points of Sail Tour</h3>
+      <p class="summary">Sail every point of sail in one session: close-hauled, beam reach, broad reach, run. Coach calls each one. You make the boat do it.</p>
+      <span class="cue">"Every point, one by one."</span>
+      <a class="game-vid" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Points of sail</a>
+    </div>
+  </div>
+
+  <h3 style="margin: 2rem 0 0.7rem">Watch fun sailing games in action</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🎬</div>
+      <h3>Junior Sailing Day at the Club</h3>
+      <p class="summary">A short video showing what a day at junior sailing looks like — rigging, sailing, games. Perfect for previewing before practice.</p>
+      <a class="video-link" href="https://www.youtube.com/watch?v=-UaFT3XjmeM" target="_blank" rel="noopener">▶ Watch</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎬</div>
+      <h3>Tying Knots With a Friend</h3>
+      <p class="summary">Two kids tying knots together as a race. Models the speed and friendly competition that makes practice fun.</p>
+      <a class="video-link" href="https://www.youtube.com/watch?v=L-SWGGN3nsM" target="_blank" rel="noopener">▶ Watch</a>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1.5rem; background:var(--cream-deep)">
+    <h3>Make any drill more fun</h3>
+    <ul style="margin-left:1.2rem; margin-top:0.5rem">
+      <li><strong>Add a story.</strong> "The bowline is a rabbit. Up out of the hole, around the tree, back down the hole."</li>
+      <li><strong>Add silly cues.</strong> "Pull the boom in like you're pulling a kite. Push the tiller like you're pushing a swing."</li>
+      <li><strong>Add a target.</strong> A buoy, a dock cleat, a mark on the water. Aim is more fun than just sailing.</li>
+      <li><strong>Add a count-out-loud.</strong> "Ready about, ready, lee ho!" Builds rhythm and timing.</li>
+      <li><strong>Add a victory move.</strong> Fist pump, secret handshake, "good sail!" — after every clean tack.</li>
+      <li><strong>Add music.</strong> Bring a waterproof speaker. Pick the songs. Sail to a beat.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SOCIAL STORY -->
+<section class="panel" id="story">
+  <div class="section-intro">
+    A picture story about a day at BYC Junior Sailing. Read it with Mom or Dad before practice. Read it again whenever you want. The pictures show what to expect. The words show what to do.
+  </div>
+
+  <div class="story-book">
+    <div style="text-align:center; margin-bottom:1.5rem">
+      <h2 style="color:var(--navy-deep)">Nicolas Goes Sailing</h2>
+      <p style="font-style:italic; color:var(--ink-soft)">A story about my day at BYC</p>
+    </div>
+
+    <div class="story-page">
+      <div class="img">⛵</div>
+      <div class="text"><span class="story-num">PAGE 1</span>My name is Nicolas. I am a sailor.</div>
+    </div>
+
+    <div class="story-page">
+      <div class="img">📅</div>
+      <div class="text"><span class="story-num">PAGE 2</span>Today is my sailing day at BYC. I will sail with my coach and my brother Alexander.</div>
+    </div>
+
+    <div class="story-page">
+      <div class="img">🎒</div>
+      <div class="text"><span class="story-num">PAGE 3</span>I pack my bag. PFD. Water bottle. Hat. Sunscreen. Towel. I am ready.</div>
+    </div>
+
+    <div class="story-page">
+      <div class="img">🚗</div>
+      <div class="text"><span class="story-num">PAGE 4</span>We drive to BYC. I look at the water. I look at the trees — to see which way the wind is blowing.</div>
+    </div>
+
+    <div class="story-page">
+      <div class="img">🦺</div>
+      <div class="text"><span class="story-num">PAGE 5</span>First thing — PFD on. Zipped. Snug. Coach will check it.</div>
+    </div>
+
+    <div class="story-page">
+      <div class="img">👋</div>
+      <div class="text"><span class="story-num">PAGE 6</span>I see Coach. Coach says "Hi Nicolas!" I can say hi back, or wave, or smile.</div>
+    </div>
+
+    <div class="story-page">
+      <div class="img">🛠️</div>
+      <div class="text"><span class="story-num">PAGE 7</span>We rig the boat on land. Mast up. Boom on. Sail up. Lines run. I know every part.</div>
+    </div>
+
+    <div class="story-page">
+      <div class="img">🚶</div>
+      <div class="text"><span class="story-num">PAGE 8</span>I push the boat on the dolly. Walking feet on the dock. Slow and steady.</div>
+    </div>
+
+    <div class="story-page">
+      <div class="img">🌊</div>
+      <div class="text"><span class="story-num">PAGE 9</span>The boat goes in the water. I climb in. The boat moves under me — that is normal. The water is my home now.</div>
+    </div>
+
+    <div class="story-page">
+      <div class="img">🌬️</div>
+      <div class="text"><span class="story-num">PAGE 10</span>I pull in the mainsheet. The sail catches the wind. The boat starts to move. I am sailing.</div>
+    </div>
+
+    <div class="story-page">
+      <div class="img">😮‍💨</div>
+      <div class="text"><span class="story-num">PAGE 11</span>If I feel scared — or if water splashes me — I take a deep breath. Coach is right there. I am safe.</div>
+    </div>
+
+    <div class="story-page">
+      <div class="img">💦</div>
+      <div class="text"><span class="story-num">PAGE 12</span>Sometimes the boat tips over. That is called capsize. It happens to every sailor. I stay with the boat. I stand on the centerboard. I climb back in.</div>
+    </div>
+
+    <div class="story-page">
+      <div class="img">🏁</div>
+      <div class="text"><span class="story-num">PAGE 13</span>I sail back to the dock. I touch the dock. I climb out. I did it!</div>
+    </div>
+
+    <div class="story-page">
+      <div class="img">🤝</div>
+      <div class="text"><span class="story-num">PAGE 14</span>We pack up the boat. Sails down. Lines coiled. Boat back on the dolly. Then high-five Coach. "Thank you, Coach!"</div>
+    </div>
+
+    <div class="story-page">
+      <div class="img">🌟</div>
+      <div class="text"><span class="story-num">PAGE 15</span>Sailing makes me strong. Sailing makes me brave. Sailing makes me happy. I am a sailor.</div>
+    </div>
+  </div>
+
+  <div class="pull-quote">
+    Capsizing is part of sailing. Learning is part of sailing. Showing up is part of sailing. You belong on the water.
+  </div>
+</section>
+
+<!-- SAILING SONGS -->
+<section class="panel" id="songs">
+  <div class="section-intro">
+    Music is part of the practice. Songs help you preview what's coming, regulate your body between blocks, and celebrate the joy of a good sail. Each song is made just for you on Suno. Tap to play. Add new ones any time.
+  </div>
+
+  <h2 style="margin-bottom:0.4rem">Nicolas's Sailing Playlist</h2>
+  <p style="color:var(--ink-soft); margin-bottom:1.5rem">Tap any song to listen. Use them before practice, between blocks, or after a great sail.</p>
+
+  <div class="card-grid">
+    <div class="card song-add">
+      <div class="card-icon" style="background:linear-gradient(135deg, var(--cream), var(--cream-deep)) !important; color:var(--navy); border:2px dashed var(--harbor);">🎵</div>
+      <h3>Make Your First Sailing Song</h3>
+      <p class="summary" style="text-align:left">Same workflow as the tennis songs. Some ideas:</p>
+      <ol>
+        <li>"Who is Coach" — like the tennis song. Make a song about your sailing coach so the first lesson feels like seeing a friend.</li>
+        <li>"Nicolas the Skipper" — a song to play when sailing solo on the Opti.</li>
+        <li>"Bowline Bowline" — a rhythm song for tying the knot fast.</li>
+        <li>"Ready About, Lee Ho!" — a tacking call-and-response song.</li>
+        <li>"The Brothers' Boat" — a song for when Nicolas and Alexander sail the C420 together.</li>
+      </ol>
+    </div>
+    <div class="card song-add">
+      <div class="card-icon" style="background:linear-gradient(135deg, var(--cream), var(--cream-deep)) !important; color:var(--navy); border:2px dashed var(--harbor);">➕</div>
+      <h3>How to Add a New Song</h3>
+      <p class="summary" style="text-align:left">Same as tennis and swim.</p>
+      <ol>
+        <li>Nicolas writes down what the song should be about. He picks the genre.</li>
+        <li>Make the song on Suno together.</li>
+        <li>Copy the share link from Suno.</li>
+        <li>Paste a new card here in the playlist.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h3 style="margin: 2rem 0 0.7rem">When to use the songs</h3>
+  <div class="song-uses">
+    <div class="song-use">
+      <h4>🎒 On the way to practice</h4>
+      <p>In the car. Builds anticipation. Lets the body get into "sailing mode" before arrival.</p>
+    </div>
+    <div class="song-use">
+      <h4>🤸 Warm-up block</h4>
+      <p>Play a song while doing menu moves on the dock. The song's length signals when warm-up is done.</p>
+    </div>
+    <div class="song-use">
+      <h4>💧 Between blocks</h4>
+      <p>A 30-second song clip resets attention before moving to the next part of the lesson.</p>
+    </div>
+    <div class="song-use">
+      <h4>🏆 Champion moment</h4>
+      <p>End every Format C lesson with a song. Pair the song with the win-feeling.</p>
+    </div>
+    <div class="song-use">
+      <h4>😮‍💨 Regulation</h4>
+      <p>If a moment feels hard (cold water, capsize fear, wind too strong), pause and listen to a familiar song.</p>
+    </div>
+    <div class="song-use">
+      <h4>🚗 Drive home</h4>
+      <p>Replay the song on the way home. Pairs the music with the memory of a good sail.</p>
+    </div>
+  </div>
+
+  <div class="pull-quote">
+    A song is a feeling you can put in your pocket. Sail plus music plus rhythm plus joy — that is your sport.
+  </div>
+
+  <p style="text-align:center; margin-top:2rem; font-family:'Fraunces',serif; font-style:italic; color:var(--ink-soft)">— Built with love for Nicolas —</p>
+</section>
+
+</main>
+<!-- IN-APP VIDEO PLAYER OVERLAY -->
+<div id="video-overlay" role="dialog" aria-label="Video player">
+  <div id="video-overlay-bar">
+    <button id="video-overlay-back" type="button" aria-label="Go back to the playbook">
+      <span aria-hidden="true">←</span> Back to Playbook
+    </button>
+    <div id="video-overlay-title"></div>
+    <div style="width: 1px"></div>
+  </div>
+  <div id="video-overlay-frame-wrap">
+    <iframe id="video-overlay-frame" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+</div>
+
+<!-- PWA INSTALL HINT -->
+<div id="install-hint" style="display:none; position:fixed; bottom:1rem; left:1rem; right:1rem; background:var(--navy-deep); color:var(--cream); padding:1rem 1.25rem; border-radius:14px; box-shadow:0 8px 24px rgba(0,0,0,0.25); z-index:9999; font-size:0.95rem; max-width:520px; margin:0 auto;">
+  <div style="display:flex; align-items:flex-start; gap:0.75rem;">
+    <div style="flex:1;">
+      <strong style="font-family:'Fraunces',serif; font-size:1.1rem;">Install Nicolas's Sailing</strong>
+      <p style="margin:0.4rem 0 0; line-height:1.4;">Tap <span style="display:inline-block; padding:0.1rem 0.4rem; background:rgba(255,255,255,0.18); border-radius:5px;">Share <span aria-hidden="true">⬆️</span></span> then <strong>"Add to Home Screen"</strong> for the full app experience.</p>
+    </div>
+    <button onclick="document.getElementById('install-hint').style.display='none'; localStorage.setItem('hideInstallHint','1')" style="background:transparent; color:var(--cream); border:1px solid rgba(255,255,255,0.4); border-radius:8px; padding:0.4rem 0.8rem; cursor:pointer; font-size:0.85rem; font-weight:600;">Got it</button>
+  </div>
+</div>
+
+<script>
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach(t => {
+    t.addEventListener('click', () => {
+      tabs.forEach(x => x.classList.remove('active'));
+      panels.forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      const id = t.dataset.tab;
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+  });
+
+  const overlay = document.getElementById('video-overlay');
+  const overlayFrame = document.getElementById('video-overlay-frame');
+  const overlayTitle = document.getElementById('video-overlay-title');
+  const overlayBack = document.getElementById('video-overlay-back');
+
+  function youtubeEmbedUrl(url) {
+    let videoId = null;
+    const watchMatch = url.match(/[?&]v=([A-Za-z0-9_-]+)/);
+    const shortMatch = url.match(/youtube\.com\/shorts\/([A-Za-z0-9_-]+)/);
+    const youtuMatch = url.match(/youtu\.be\/([A-Za-z0-9_-]+)/);
+    if (watchMatch) videoId = watchMatch[1];
+    else if (shortMatch) videoId = shortMatch[1];
+    else if (youtuMatch) videoId = youtuMatch[1];
+    if (!videoId) return null;
+    return 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&rel=0&playsinline=1&modestbranding=1';
+  }
+
+  function isVideoLink(a) {
+    if (!a || !a.href) return false;
+    return /youtube\.com|youtu\.be/.test(a.href) || a.classList.contains('wk-vid') || a.classList.contains('game-vid') || a.classList.contains('video-link');
+  }
+
+  function openVideo(url, title) {
+    const embed = youtubeEmbedUrl(url);
+    if (!embed) { window.open(url, '_blank'); return; }
+    overlayFrame.src = embed;
+    overlayTitle.textContent = title || 'Sailing video';
+    overlay.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeVideo() {
+    overlay.classList.remove('show');
+    overlayFrame.src = '';
+    document.body.style.overflow = '';
+  }
+
+  overlayBack.addEventListener('click', closeVideo);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && overlay.classList.contains('show')) closeVideo(); });
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    if (a.closest('#video-overlay')) return;
+    if (/suno\.com/.test(a.href)) return;
+    if (isVideoLink(a)) {
+      e.preventDefault();
+      const title = a.textContent.trim().replace(/^▶\s*/, '');
+      openVideo(a.href, title);
+    }
+  });
+
+  function isiOS() { return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+  function isStandalone() { return window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches; }
+  if (isiOS() && !isStandalone() && !localStorage.getItem('hideInstallHint')) {
+    setTimeout(() => { document.getElementById('install-hint').style.display = 'block'; }, 1500);
+  }
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
